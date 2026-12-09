@@ -216,6 +216,9 @@ flowchart LR
             <li>Add the MNSW DEV public certificate (<code>mnsw-dev.mnsw.fi.cer</code>, delivered by MNSW) to your Access Point truststore. If it was delivered with a <code>.txt</code> extension for email transport, remove the extension first.</li>
             <li>Send us your public AS4 certificate so that we can add it to our truststore.</li>
         </ol>
+        <div class="callout warning">
+            <strong>Certificate rotation is not a parallel-key transition.</strong> Current Domibus at the RIM cannot receive messages encrypted with both old and new AS4 keys at once. Coordinate the cut-over with the RIM and affected sender Access Point operators. See the <a href="./as4-certificate-rotation-guide.html">AS4 certificate rotation guidance</a>.
+        </div>
         <p><strong>Encryption is mandatory.</strong> As specified in EMSA's guidance, RSA-based signing and encryption is used, with the security policy <code>eDeliveryAS4Policy_BST_PKIP_RIM</code> and profile <code>rsa</code>. MNSW uses Domibus 5.2.1.</p>
 
         <h3 id="eidas">5.2 eIDAS certificate</h3>

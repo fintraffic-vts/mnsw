@@ -1,0 +1,205 @@
+{
+  "locales": {
+    "en": {
+      "eyebrow": "Service updates",
+      "title": "NEMO service releases",
+      "intro": "User-facing changes to NEMO, separate from updates to this guide and its technical documentation.",
+      "releases": [
+        {
+          "releaseLabel": "NEMO 1.3 · release notes",
+          "releaseTitle": "Changes for declarants and ports",
+          "groups": [
+            {
+              "title": "CGA",
+              "items": [
+                "At ports' request, the user interface now lets declarants report goods-payer details to ports using DE-047-26 and DE-047-25.",
+                "The national handling rule now allows reporting only the cargo remaining on board when a vessel does not unload any cargo at the port."
+              ]
+            },
+            {
+              "title": "CRT",
+              "items": [
+                "The following data elements are required nationally: DE-006-10 for CRT types CL, ISPS, REG, LL, and TM; and DE-006-11 for CRT types ISPS, LL, and CL."
+              ]
+            },
+            {
+              "title": "Spreadsheet and service improvements",
+              "items": [
+                "The EFF spreadsheet supports reporting multiple personal belongings per crew member, and the SEC spreadsheet supports multiple security measures per port call.",
+                "Spreadsheet imports accept common day-first date formats, such as 03.12.2026.",
+                "The vessel UI displays main-engine power and the last-updated date for ship certificates.",
+                "Emails show vessel details (IMO/MMSI), and IMS invitation emails have been improved."
+              ]
+            }
+          ],
+          "downloadLabel": "Download the National Spreadsheet v2.0.1 template",
+          "downloadUrl": "https://fintraffic-vts.github.io/mnsw/NationalSpreadsheetV2.0.1-1.3.xlsx"
+        },
+        {
+          "releaseLabel": "NEMO 1.2 · version comparison",
+          "releaseTitle": "Changes for NEMO users",
+          "groups": [
+            {
+              "title": "Declarants and port users",
+              "items": [
+                "Port-call counts match the displayed results when cancelled calls are hidden. Arrival and departure times, date filters, and day boundaries use the browser's local time zone.",
+                "Arrival and departure forms calculate total persons on board from crew and passenger quantities while preserving manual totals. Applicable LASH barges (vessel type 1515) may omit crew and total-person quantities; other reporting requirements remain.",
+                "Certificate lists show the latest certificate of each type first, with earlier versions available to inspect. Visit ID validation is consistent across delegation and agency-transfer forms.",
+                "Organization ownership, transfers, delegation, and configured port-area and berth visibility are handled more precisely.",
+                "Foreign companies can register using supported non-Finnish business identifiers of 3 to 18 characters. No foreign-register validation or identifier-change capability is added.",
+                "Formality editing preserves supported numeric and alternative values, and certificate downloads use persisted attachment identities.",
+                "Crew-movement handling has been corrected, and the updated national spreadsheet template is available for download."
+              ]
+            },
+            {
+              "title": "Shared service behaviour",
+              "items": [
+                "Unsubmitted draft values no longer become shared port-call information. Only the submitted Visit ID's port and estimated arrival are initially shared.",
+                "Invalid formality input is reported as a request error; rejected visit declarations do not return a Visit ID or create persisted visit state.",
+                "Where pilot restrictions are enabled, visits before the configured reporting start are limited to pilot organizations. The default cutoff is 1 January 2027 at 00:00 UTC."
+              ]
+            }
+          ],
+          "downloadLabel": "Download the national spreadsheet template",
+          "downloadUrl": "https://fintraffic-vts.github.io/mnsw/NationalSpreadsheetV2.0.1-1.2.xlsx"
+        }
+      ],
+      "archiveTitle": "Earlier releases",
+      "archiveDescription": "Published release notes will remain available here as an archive."
+    },
+    "fi": {
+      "eyebrow": "Palvelun muutokset",
+      "title": "NEMO-palvelun julkaisut",
+      "intro": "NEMO-palvelun käyttäjille näkyvät muutokset erillään tämän oppaan ja sen teknisen dokumentaation päivityksistä.",
+      "releases": [
+        {
+          "releaseLabel": "NEMO 1.3 · julkaisutiedote",
+          "releaseTitle": "Muutokset ilmoittajille ja satamille",
+          "groups": [
+            {
+              "title": "CGA",
+              "items": [
+                "Satamien pyynnöstä käyttöliittymää on muutettu niin, että ilmoittajat voivat ilmoittaa tavaran maksajan tiedot satamille tietoelementeillä DE-047-26 ja DE-047-25.",
+                "Kansallista käsittelysääntöä muutettiin siten, että jos alus ei pura satamassa lastia, voidaan ilmoittaa vain alukseen jäävä lasti."
+              ]
+            },
+            {
+              "title": "CRT",
+              "items": [
+                "Seuraavat tietoelementit ovat kansallisesti pakollisia: DE-006-10 CRT-tyypeille CL, ISPS, REG, LL ja TM sekä DE-006-11 CRT-tyypeille ISPS, LL ja CL."
+              ]
+            },
+            {
+              "title": "Taulukon ja palvelun parannukset",
+              "items": [
+                "EFF-taulukossa voi ilmoittaa useita henkilökohtaisia tavaroita miehistön jäsentä kohti, ja SEC-taulukossa useita turvallisuustoimenpiteitä satamakäyntiä kohti.",
+                "Taulukon tuonti hyväksyy yleiset päivä-kuukausi-vuosi-muodot, kuten 03.12.2026.",
+                "Alusnäkymässä näytetään pääkoneen teho sekä alustodistusten viimeisin päivityspäivä.",
+                "Sähköpostiviesteissä näytetään aluksen tiedot (IMO/MMSI), ja IMS-kutsusähköposteja on parannettu."
+              ]
+            }
+          ],
+          "downloadLabel": "Lataa kansallinen Excel-pohja (v2.0.1)",
+          "downloadUrl": "https://fintraffic-vts.github.io/mnsw/NationalSpreadsheetV2.0.1-1.3.xlsx"
+        },
+        {
+          "releaseLabel": "NEMO 1.2 · versiomuutos",
+          "releaseTitle": "Muutokset NEMO-palvelun käyttäjille",
+          "groups": [
+            {
+              "title": "Ilmoittajat ja satamakäyttäjät",
+              "items": [
+                "Satamakäyntien määrät vastaavat näytettyjä tuloksia, kun peruutetut käynnit on rajattu pois. Saapumis- ja lähtöajat, päivämääräsuodatus ja vuorokauden rajat määräytyvät selaimen paikallisen aikavyöhykkeen mukaan.",
+                "Saapumis- ja lähtöilmoitusten henkilömäärä lasketaan miehistön ja matkustajien määrästä, mutta käsin syötetty kokonaismäärä säilyy. Soveltuvan poikkeuksen piirissä olevista LASH-aluksista (alustyyppi 1515) voi jättää pois miehistön ja henkilöiden kokonaismäärän; muut ilmoitusvaatimukset säilyvät.",
+                "Alustodistuksista näytetään ensin kunkin tyypin uusin, ja aiempia versioita voi tarkastella. Visit ID -tunnuksen tarkistus on yhtenäinen delegointi- ja edustajan siirtolomakkeissa.",
+                "Organisaation omistajuus, siirrot, delegointi sekä määritettyjen satama-alueiden ja laiturien näkyvyys käsitellään tarkemmin.",
+                "Ulkomainen yritys voi rekisteröityä tuetulla, 3–18 merkin pituisella muulla kuin suomalaisella yritystunnuksella. Ulkomaisen rekisterin tarkistusta tai mahdollisuutta vaihtaa tunnusta ei lisätä.",
+                "Ilmoitusmuodollisuutta muokatessa tuetut numero- ja vaihtoehtoiset arvomuodot säilyvät. Alustodistusten latauksessa käytetään tallennettujen liitteiden tunnisteita.",
+                "Miehistön liikkumisen käsittelyä on korjattu, ja päivitetty kansallinen Excel-pohja on ladattavissa."
+              ]
+            },
+            {
+              "title": "Yhteinen palvelutoiminta",
+              "items": [
+                "Lähettämättömät luonnostiedot eivät enää päivity yhteisiksi satamakäyntitiedoiksi. Aluksi jaetaan vain lähetetyn Visit ID:n satama ja arvioitu saapumisaika.",
+                "Virheellinen ilmoitusmuodollisuuden syöte palautetaan pyyntövirheenä. Hylätystä käynti-ilmoituksesta ei palauteta Visit ID:tä eikä tallenneta käyntiä.",
+                "Kun luotsausrajoitus on käytössä, ennen määritettyä ilmoitusajan alkua saapuvat käynnit ovat vain luotsiorganisaatioiden käytettävissä. Oletusraja on 1.1.2027 klo 00.00 UTC."
+              ]
+            }
+          ],
+          "downloadLabel": "Lataa kansallinen Excel-pohja",
+          "downloadUrl": "https://fintraffic-vts.github.io/mnsw/NationalSpreadsheetV2.0.1-1.2.xlsx"
+        }
+      ],
+      "archiveTitle": "Aiemmat julkaisut",
+      "archiveDescription": "Julkaistut tiedotteet säilyvät tässä arkistona."
+    },
+    "sv": {
+      "eyebrow": "Tjänsteändringar",
+      "title": "NEMO-tjänstens releaser",
+      "intro": "Ändringar i NEMO-tjänsten som är synliga för användarna, separat från uppdateringar av den här guiden och dess tekniska dokumentation.",
+      "releases": [
+        {
+          "releaseLabel": "NEMO 1.3 · versionsnyheter",
+          "releaseTitle": "Ändringar för deklaranter och hamnar",
+          "groups": [
+            {
+              "title": "CGA",
+              "items": [
+                "På hamnarnas begäran har användargränssnittet ändrats så att deklaranter kan rapportera uppgifter om godsets betalare till hamnarna med dataelementen DE-047-26 och DE-047-25.",
+                "Den nationella hanteringsregeln tillåter nu rapportering endast av den last som finns kvar ombord när fartyget inte lossar någon last i hamnen."
+              ]
+            },
+            {
+              "title": "CRT",
+              "items": [
+                "Följande dataelement är nationellt obligatoriska: DE-006-10 för CRT-typerna CL, ISPS, REG, LL och TM samt DE-006-11 för CRT-typerna ISPS, LL och CL."
+              ]
+            },
+            {
+              "title": "Förbättringar i kalkylblad och tjänst",
+              "items": [
+                "EFF-kalkylbladet stöder rapportering av flera personliga tillhörigheter per besättningsmedlem, och SEC-kalkylbladet stöder flera säkerhetsåtgärder per hamnanlöp.",
+                "Import av kalkylblad godtar vanliga datumformat med dag först, till exempel 03.12.2026.",
+                "Fartygsvyn visar huvudmaskinens effekt och senaste uppdateringsdatum för fartygscertifikat.",
+                "E-postmeddelanden visar fartygsuppgifter (IMO/MMSI), och IMS-inbjudningsmeddelanden har förbättrats."
+              ]
+            }
+          ],
+          "downloadLabel": "Ladda ned den nationella Excel-mallen (v2.0.1)",
+          "downloadUrl": "https://fintraffic-vts.github.io/mnsw/NationalSpreadsheetV2.0.1-1.3.xlsx"
+        },
+        {
+          "releaseLabel": "NEMO 1.2 · versionsjämförelse",
+          "releaseTitle": "Ändringar för användare av NEMO-tjänsten",
+          "groups": [
+            {
+              "title": "Deklaranter och hamnanvändare",
+              "items": [
+                "Antalet hamnanlöp motsvarar de visade resultaten när inställda anlöp döljs. Ankomst- och avgångstider, datumfilter och dygnsgränser följer webbläsarens lokala tidszon.",
+                "Totalantalet personer i ankomst- och avgångsdeklarationer beräknas från besättning och passagerare, samtidigt som manuellt angivna totaler bevaras. För LASH-pråmar som omfattas av undantaget (fartygstyp 1515) kan besättningsantal och totalt personantal utelämnas; övriga rapporteringskrav kvarstår.",
+                "Den senaste versionen av varje typ av fartygscertifikat visas först, och tidigare versioner kan granskas. Valideringen av Visit ID är enhetlig i formulären för delegering och byråöverföring.",
+                "Organisationsägarskap, överföringar, delegering och synlighet för konfigurerade hamnområden och kajplatser hanteras mer precist.",
+                "Utländska företag kan registrera sig med understödda icke-finländska företagsidentifierare på 3–18 tecken. Ingen kontroll mot utländska register eller möjlighet att ändra identifieraren införs.",
+                "Formulärredigering bevarar understödda numeriska värden och alternativa värderepresentationer. Nedladdning av fartygscertifikat använder sparade bilageidentifierare.",
+                "Hanteringen av besättningsrörelser har korrigerats och den uppdaterade nationella Excel-mallen kan laddas ned."
+              ]
+            },
+            {
+              "title": "Gemensamt tjänstebeteende",
+              "items": [
+                "Oskickade utkast blir inte längre gemensam information om hamnanlöp. Inledningsvis delas endast hamnen och beräknad ankomsttid för det inskickade Visit ID:t.",
+                "Ogiltig indata för en formalitet rapporteras som ett begärandefel. En avvisad anlöpsdeklaration ger inget Visit ID och sparas inte.",
+                "Där lotsningsbegränsningar är aktiverade är anlöp före den konfigurerade rapporteringsstarten begränsade till lotsorganisationer. Standardgränsen är 1 januari 2027 kl. 00.00 UTC."
+              ]
+            }
+          ],
+          "downloadLabel": "Ladda ned den nationella Excel-mallen",
+          "downloadUrl": "https://fintraffic-vts.github.io/mnsw/NationalSpreadsheetV2.0.1-1.2.xlsx"
+        }
+      ],
+      "archiveTitle": "Tidigare releaser",
+      "archiveDescription": "Publicerade releasenoteringar finns kvar här som ett arkiv."
+    }
+  }
+}

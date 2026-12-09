@@ -28,7 +28,7 @@
       {
         "id": "CGA",
         "name": "CGA - Cargo declaration at arrival",
-        "count": 16
+        "count": 18
       },
       {
         "id": "CGD",
@@ -1581,6 +1581,40 @@
           "_isSuppeat": true,
           "objectType": "BBIE",
           "anchor": "cgade-047-04"
+        },
+        {
+          "id": "DE-047-25",
+          "path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Transport. Transport_ Service/Transport_ Service. Invoicee. Trade_ Party/Trade_ Party. Postal. Trade_ Address/Trade_ Address. Free Form. Text",
+          "name": "Invoicee name and address details",
+          "nameFi": "Laskutettavan nimi ja osoitetiedot",
+          "desc": "The name and address of the party to whom the transport service invoice is issued.",
+          "descFi": "Laskutettavan nimi ja osoitetiedot",
+          "condition": "",
+          "cardinality": "",
+          "type": "an..256",
+          "unit": "",
+          "codelist": "",
+          "xmlPath": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:FreeForm",
+          "_isSuppeat": true,
+          "objectType": "BBIE",
+          "anchor": "cgade-047-25"
+        },
+        {
+          "id": "DE-047-26",
+          "path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Transport. Transport_ Service/Transport_ Service. Invoicee. Trade_ Party/Trade_ Party. Postal. Trade_ Address/Trade_ Address. Country. Identifier",
+          "name": "Invoicee country, coded",
+          "nameFi": "Laskutettavan maa",
+          "desc": "A code identifying of the country of the invoicee for the transport service.",
+          "descFi": "Laskutettavan maa",
+          "condition": "",
+          "cardinality": "",
+          "type": "a2",
+          "unit": "",
+          "codelist": "ISO 3166-1 alpha-2 code (UN/EDIFACT codes 3207)",
+          "xmlPath": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:CountryID",
+          "_isSuppeat": true,
+          "objectType": "BBIE",
+          "anchor": "cgade-047-26"
         },
         {
           "id": "DE-048-01",

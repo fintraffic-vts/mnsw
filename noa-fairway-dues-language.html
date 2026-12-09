@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Fairway-dues language in a NOA — EMSWe / NEMO</title>
+    <link rel="stylesheet" href="nemo-dev.css">
+    <style>
+        main { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+        section { margin: 2rem 0; }
+        .notice { border-left: 4px solid #1776ad; background: #eff6ff; padding: 1rem 1.25rem; }
+        pre { overflow-x: auto; padding: 1rem; background: #f1f5f9; border-radius: .5rem; }
+    </style>
+  <link rel="stylesheet" href="/mnsw/nemo-site-nav.css">
+</head>
+<body>
+<header class="nemo-site-header" data-nemo-site-nav>
+  <div class="nemo-site-header__inner">
+    <a class="nemo-site-header__brand" href="/mnsw/" aria-label="EMSWe · NEMO Developer Hub">
+      <img src="/mnsw/favicon.svg" alt="" width="32" height="32">
+      <span>EMSWe · NEMO <small>Developer Hub</small></span>
+    </a>
+    <nav class="nemo-site-header__links" aria-label="Main navigation">
+      <a href="/mnsw/">Home</a>
+      <a href="/mnsw/quickstart.html">Guides</a>
+      <a href="/mnsw/ports/user-guide/index-en.html">Port user guide</a>
+      <a href="/mnsw/support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+    <p><a href="./index.html">EMSWe / NEMO Developer Hub</a> · NOA</p>
+    <h1>Language for fairway-dues decisions and invoices</h1>
+    <p>This Finland-specific note explains how a declarant selects the language used for a fairway-dues decision and invoice when submitting a Notice of pre-arrival (NOA). It describes a national use of an existing MIG field; it does not change the EMSA MIG schema.</p>
+
+    <section aria-labelledby="field">
+        <h2 id="field">Set the language on NOA Remarks</h2>
+        <p>When the fairway-dues language needs to be selected, include the NOA <code>ExchangedDocument/Remarks</code> element and set its language identifier to the selected language. The identifier carries the language preference; the element's text is the remark, not the language code.</p>
+        <h3>XML</h3>
+        <pre><code>&lt;ram:Remarks languageID="FI"&gt;[remark text]&lt;/ram:Remarks&gt;</code></pre>
+        <h3>JSON</h3>
+        <pre><code>{
+  "ram:Remarks": {
+    "@languageID": "FI",
+    "$": "[remark text]"
+  }
+}</code></pre>
+        <p>In XML, use the <code>languageID</code> attribute. In the JSON representation, use <code>@languageID</code>; <code>$</code> contains the remark text. The current NEMO user interface offers <code>FI</code>, <code>SE</code>, and <code>EN</code>; use the matching code in either format.</p>
+    </section>
+
+    <section aria-labelledby="scope">
+        <h2 id="scope">When this applies</h2>
+        <p>The generic MIG defines Remarks as optional. For the Finnish fairway-dues use case, however, include Remarks when you need to convey the language for the decision and invoice. This is not a requirement to add Remarks to every NOA.</p>
+        <p>The element is located at <code>NOA/ExchangedDocument/Remarks</code> (DE-003-01). See the <a href="./index.html">NEMO Developer Hub</a> for integration guidance.</p>
+    </section>
+</main>
+</body>
+</html>

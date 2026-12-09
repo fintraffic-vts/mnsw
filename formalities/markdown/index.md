@@ -63,5 +63,5 @@ This markdown catalog mirrors the formalities viewer content in text-first forma
 
 ## Generation metadata
 
-- Generated at: 2026-09-24T06:40:56.716Z
+- Generated at: 2026-12-09T08:05:00.790Z
 - Generator: tools/formalities/scripts/generate_markdown_catalog.mjs

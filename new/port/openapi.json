@@ -8,7 +8,7 @@
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "1.0.41"
+    "version": "1.0.0.0"
   },
   "servers": [
     {
@@ -30,6 +30,11 @@
     {
       "url": "https://mnsw.mnsw.fi/port-api",
       "description": "PRD"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
     }
   ],
   "tags": [
@@ -123,7 +128,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string",
+                  "type": "object",
                   "example": {
                     "eventType": "MLT2",
                     "messageStatus": "Success",
@@ -138,7 +143,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string",
+                  "type": "object",
                   "example": {
                     "frmResponse": {
                       "eventType": "MLT2",
@@ -253,7 +258,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShipMaster"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShipMaster"
+                  }
                 },
                 "examples": {
                   "success": {
@@ -759,7 +767,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FormalityData"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FormalityData"
+                  }
                 },
                 "examples": {
                   "success_request": {
@@ -1084,7 +1095,6 @@
     "schemas": {
       "Mlt2Statistics": {
         "type": "object",
-        "description": "Schema for reporting port call statistics, including vessel, cargo, and passenger information for maritime traffic analysis.",
         "properties": {
           "reportHeaderData": {
             "$ref": "#/components/schemas/Mlt2StatisticsReportHeaderData"
@@ -1105,102 +1115,87 @@
         "type": "object",
         "properties": {
           "visitId": {
-            "type": "string",
-            "description": "Visit ID"
+            "type": "string"
           },
           "shipName": {
-            "type": "string",
-            "description": "Name of the vessel"
+            "type": "string"
           },
           "reportingPort": {
-            "type": "string",
-            "description": "Location code of the reporting port (LOCODE)"
+            "type": "string"
           },
           "imoNumber": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "IMO(International Maritime Organization) number of the vessel"
+            ]
           },
           "mmsiNumber": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "MMSI (Maritime Mobile Service Identity) number of the vessel"
+            ]
           },
           "callSign": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Radio call sign of the vessel"
+            ]
           },
           "otherId": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Other identification number of the vessel"
+            ]
           },
           "portArea": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Port area code"
+            ]
           },
           "berth": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Berth"
+            ]
           },
           "dateTimeOfArrival": {
             "type": [
               "string",
               "null"
             ],
-            "format": "date-time",
-            "description": "ATA (Actual Time of Arrival) -formality - arrival time of the vessel"
+            "format": "date-time"
           },
           "dateTimeOfDeparture": {
             "type": [
               "string",
               "null"
             ],
-            "format": "date-time",
-            "description": "ATD (Actual Time of Departure) -formality - departure time of the vessel"
+            "format": "date-time"
           },
           "lastPortOfCall": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Previous port (LOCODE)"
+            ]
           },
           "nextPortOfCall": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Next port (LOCODE)"
+            ]
           },
           "arrivingInDomesticTraffic": {
             "type": [
               "boolean",
               "null"
-            ],
-            "description": "Flag indicating if the vessel is arriving in domestic traffic (true), otherwise arriving in foreign traffic (false)"
+            ]
           },
           "departingInDomesticTraffic": {
             "type": [
               "boolean",
               "null"
-            ],
-            "description": "Flag indicating if the vessel is departing in domestic traffic (true), otherwise departing in foreign traffic (false)"
+            ]
           },
           "inwardPassengers": {
             "type": [
@@ -1221,16 +1216,14 @@
               "integer",
               "null"
             ],
-            "format": "int32",
-            "description": "Cruise passengers count"
+            "format": "int32"
           },
           "inwardCruiseExcursionPassengers": {
             "type": [
               "integer",
               "null"
             ],
-            "format": "int32",
-            "description": "Cruise passengers on excursion"
+            "format": "int32"
           },
           "passageThroughSaimaaCanal": {
             "oneOf": [
@@ -1265,7 +1258,6 @@
               "array",
               "null"
             ],
-            "description": "List of specified origins for this port call",
             "items": {
               "$ref": "#/components/schemas/PortCallIntegrationDTOSpecifiedOriginInner"
             }
@@ -1275,7 +1267,6 @@
               "array",
               "null"
             ],
-            "description": "List of specified destinations for this port call",
             "items": {
               "$ref": "#/components/schemas/PortCallIntegrationDTOSpecifiedDestinationInner"
             }
@@ -1289,57 +1280,49 @@
       },
       "Mlt2StatisticsPortCallInformationInnerInwardCargoInner": {
         "type": "object",
-        "description": "Inward cargo details for national API statistics payload",
         "properties": {
           "portOfLoading": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Port of loading (LOCODE)"
+            ]
           },
           "portOfUnloading": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Port of unloading (LOCODE)"
+            ]
           },
           "transito": {
             "type": [
               "boolean",
               "null"
-            ],
-            "description": "Whether the cargo is in transit"
+            ]
           },
           "typeOfCargo": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Cargo type (HS code)"
+            ]
           },
           "cargoWeightUnloaded": {
             "type": [
               "number",
               "null"
-            ],
-            "description": "Gross weight of unloaded cargo"
+            ]
           },
           "itemQuantity": {
             "type": [
               "integer",
               "null"
             ],
-            "format": "int32",
-            "description": "Number of items"
+            "format": "int32"
           },
           "transportEquipmentIds": {
             "type": [
               "array",
               "null"
             ],
-            "description": "Transport equipment identifiers",
             "items": {
               "type": "string"
             }
@@ -1348,78 +1331,67 @@
             "type": [
               "string",
               "null"
-            ],
-            "description": "Transport equipment category"
+            ]
           },
           "maritimeContainerSizeAndType": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Container size and type"
+            ]
           },
           "transportEquipmentEmpty": {
             "type": [
               "boolean",
               "null"
-            ],
-            "description": "Whether the transport equipment is empty"
+            ]
           }
         }
       },
       "Mlt2StatisticsPortCallInformationInnerOutwardCargoInner": {
         "type": "object",
-        "description": "Outward cargo details for national API statistics payload",
         "properties": {
           "portOfLoading": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Port of loading (LOCODE)"
+            ]
           },
           "portOfUnloading": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Port of unloading (LOCODE)"
+            ]
           },
           "transito": {
             "type": [
               "boolean",
               "null"
-            ],
-            "description": "Whether the cargo is transit cargo"
+            ]
           },
           "typeOfCargo": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Cargo type (HS code)"
+            ]
           },
           "cargoWeightLoaded": {
             "type": [
               "number",
               "null"
-            ],
-            "description": "Gross weight"
+            ]
           },
           "itemQuantity": {
             "type": [
               "integer",
               "null"
             ],
-            "format": "int32",
-            "description": "Number of units"
+            "format": "int32"
           },
           "transportEquipmentIds": {
             "type": [
               "array",
               "null"
             ],
-            "description": "Transport equipment identifiers",
             "items": {
               "type": "string"
             }
@@ -1428,22 +1400,19 @@
             "type": [
               "string",
               "null"
-            ],
-            "description": "Transport equipment category"
+            ]
           },
           "maritimeContainerSizeAndType": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Container size and type"
+            ]
           },
           "transportEquipmentEmpty": {
             "type": [
               "boolean",
               "null"
-            ],
-            "description": "Whether the transport equipment is empty"
+            ]
           }
         }
       },
@@ -1455,16 +1424,14 @@
               "string",
               "null"
             ],
-            "format": "date-time",
-            "description": "Arrival date time to the Saimaa Canal (up)"
+            "format": "date-time"
           },
           "dayOfDepartureFromCanal": {
             "type": [
               "string",
               "null"
             ],
-            "format": "date-time",
-            "description": "Departure date time from the Saimaa Canal (down)"
+            "format": "date-time"
           }
         }
       },
@@ -1472,12 +1439,10 @@
         "type": "object",
         "properties": {
           "reporter": {
-            "type": "string",
-            "description": "The reporter of the statistics"
+            "type": "string"
           },
           "reportType": {
             "type": "string",
-            "description": "Type of the report",
             "enum": [
               "Canal",
               "Inland",
@@ -1486,27 +1451,23 @@
           },
           "timeframeStart": {
             "type": "string",
-            "format": "date-time",
-            "description": "Start time of the report time frame"
+            "format": "date-time"
           },
           "timeframeEnd": {
             "type": "string",
-            "format": "date-time",
-            "description": "End time of the report time frame"
+            "format": "date-time"
           },
           "reportVersion": {
             "type": [
               "string",
               "null"
-            ],
-            "description": "Version of the report format in format major.minor.patch (e.g., 1.0.0)"
+            ]
           },
           "errors": {
             "type": [
               "array",
               "null"
             ],
-            "description": "Error messages related to the report",
             "items": {
               "type": "string"
             }
@@ -1521,23 +1482,19 @@
       },
       "PortCallIntegrationDTOSpecifiedDestinationInner": {
         "type": "object",
-        "description": "Specified destination for a port call, including unloading port and outward passengers, and specified cargo.",
         "properties": {
           "unloadingPortCode": {
-            "type": "string",
-            "description": "Unloading port code (LOCODE)"
+            "type": "string"
           },
           "outwardPassengers": {
             "type": "integer",
-            "format": "int32",
-            "description": "Number of outward passengers"
+            "format": "int32"
           },
           "specifiedCargo": {
             "type": [
               "array",
               "null"
             ],
-            "description": "List of specified cargo for this destination",
             "items": {
               "$ref": "#/components/schemas/PortCallIntegrationDTOSpecifiedDestinationInnerSpecifiedCargoInner"
             }
@@ -1550,16 +1507,13 @@
       },
       "PortCallIntegrationDTOSpecifiedDestinationInnerSpecifiedCargoInner": {
         "type": "object",
-        "description": "Specified cargo for a specified destination, including vehicle type and quantity.",
         "properties": {
           "vehicleType": {
-            "type": "string",
-            "description": "Type of vehicle"
+            "type": "string"
           },
           "vehicleQuantity": {
             "type": "integer",
-            "format": "int32",
-            "description": "Quantity of vehicles"
+            "format": "int32"
           }
         },
         "required": [
@@ -1569,23 +1523,19 @@
       },
       "PortCallIntegrationDTOSpecifiedOriginInner": {
         "type": "object",
-        "description": "Specified origin for a port call, including loading port and inward passengers, and specified cargo.",
         "properties": {
           "loadingPortCode": {
-            "type": "string",
-            "description": "Loading port code (LOCODE)"
+            "type": "string"
           },
           "inwardPassengers": {
             "type": "integer",
-            "format": "int32",
-            "description": "Number of inward passengers"
+            "format": "int32"
           },
           "specifiedCargo": {
             "type": [
               "array",
               "null"
             ],
-            "description": "List of specified cargo for this origin",
             "items": {
               "$ref": "#/components/schemas/PortCallIntegrationDTOSpecifiedOriginInnerSpecifiedCargoInner"
             }
@@ -1598,16 +1548,13 @@
       },
       "PortCallIntegrationDTOSpecifiedOriginInnerSpecifiedCargoInner": {
         "type": "object",
-        "description": "Specified cargo for a specified origin, including vehicle type and quantity.",
         "properties": {
           "vehicleType": {
-            "type": "string",
-            "description": "Type of vehicle"
+            "type": "string"
           },
           "vehicleQuantity": {
             "type": "integer",
-            "format": "int32",
-            "description": "Quantity of vehicles"
+            "format": "int32"
           }
         },
         "required": [
@@ -1871,6 +1818,31 @@
             "format": "date-time"
           }
         }
+      },
+      "MainEnginePower": {
+        "type": "object",
+        "properties": {
+          "source_position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sequence_number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "power_kw": {
+            "type": "number"
+          },
+          "source_unit_code": {
+            "type": "string",
+            "enum": [
+              "KWT"
+            ]
+          }
+        },
+        "required": [
+          "source_position"
+        ]
       },
       "ShipCertificate": {
         "type": "object",
@@ -2179,6 +2151,12 @@
           "main_engine_availability_indicator": {
             "type": "boolean"
           },
+          "main_engine_powers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MainEnginePower"
+            }
+          },
           "summer_draught": {
             "type": "number",
             "format": "float"
@@ -2404,7 +2382,7 @@
             }
           },
           "metadata": {
-            "oneOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/JsonNode"
               },

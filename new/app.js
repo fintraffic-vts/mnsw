@@ -19,6 +19,7 @@ const SUPPRESSED_RULE_REFS_BY_FORMALITY = {
 
 let content = {};
 let language = "fi";
+let productionReleases = {};
 let schemaIndex;
 let codeListData;
 let codeListsByName;
@@ -83,6 +84,57 @@ async function fetchJson(url) {
     return response.json();
 }
 
+function renderProductionReleases() {
+    const releasePage = productionReleases.locales?.[language] || productionReleases.locales?.en;
+    const container = document.getElementById("production-release-items");
+    if (!releasePage || !container) {
+        return;
+    }
+
+    document.querySelectorAll("[data-release-note]").forEach((element) => {
+        element.textContent = releasePage[element.dataset.releaseNote] || "";
+        element.lang = language;
+    });
+
+    const cards = document.createDocumentFragment();
+    releasePage.releases.forEach((release) => {
+        const card = document.createElement("article");
+        card.className = "home-production-release";
+        const label = document.createElement("span");
+        label.className = "home-production-release__label";
+        label.textContent = release.releaseLabel;
+        const title = document.createElement("h3");
+        title.textContent = release.releaseTitle;
+        card.append(label, title);
+
+        release.groups.forEach((releaseGroup) => {
+            const group = document.createElement("div");
+            group.className = "home-production-release__group";
+            const heading = document.createElement("h4");
+            heading.textContent = releaseGroup.title;
+            const list = document.createElement("ul");
+            releaseGroup.items.forEach((text) => {
+                const item = document.createElement("li");
+                item.textContent = text;
+                list.append(item);
+            });
+            group.append(heading, list);
+            card.append(group);
+        });
+
+        if (release.downloadUrl && release.downloadLabel) {
+            const download = document.createElement("a");
+            download.className = "back-link home-production-release__download";
+            download.href = release.downloadUrl;
+            download.textContent = release.downloadLabel;
+            card.append(download);
+        }
+        cards.append(card);
+    });
+
+    container.replaceChildren(cards);
+}
+
 function applyTranslations() {
     document.documentElement.lang = language;
     document.title = `${translate("home.title")} – NEMO`;
@@ -102,6 +154,7 @@ function applyTranslations() {
         link.href = `./ports/user-guide/${portGuideIndex}`;
     });
     renderHotTopics();
+    renderProductionReleases();
 
     const navigationLabels = {
         home: translate("nav.home"),
@@ -1317,6 +1370,21 @@ function appendLocalizedDataElementCell(row, primary, secondary) {
         cell.append(document.createElement("br"), localized);
     }
     row.append(cell);
+    return cell;
+}
+
+function appendNationalDataElementNote(container, formalityCode, dataElementId) {
+    if (String(formalityCode).toUpperCase() !== "NOA" || String(dataElementId).toUpperCase() !== "DE-003-01") {
+        return;
+    }
+    const note = document.createElement("p");
+    note.className = "data-elements-national-note";
+    note.textContent = translate("dataElements.noaFairwayLanguageNote");
+    const link = document.createElement("a");
+    link.href = "./noa-fairway-dues-language.html";
+    link.textContent = translate("dataElements.noaFairwayLanguageLink");
+    note.append(document.createTextNode(" "), link);
+    container.append(note);
 }
 
 function createDataElementReferenceButton(value, type, formalityCode, dataElementId) {
@@ -1553,6 +1621,7 @@ function technicalLeafElement(node) {
         metadata.append(requirement);
     }
     article.append(metadata);
+    appendNationalDataElementNote(article, elements.dataElementsFormality.value, node.id);
     if (node.listName) {
         const codeList = document.createElement("div");
         codeList.className = "technical-element__codelist";
@@ -2201,11 +2270,12 @@ function renderDataElements() {
         appendDataElementCell(row, element.id || element.technicalName, "data-elements-id");
         appendLocalizedDataElementCell(row, element.name, element.nameSecondary || element.nameFi);
 
-        appendLocalizedDataElementCell(
+        const descriptionCell = appendLocalizedDataElementCell(
             row,
             element.description,
             element.descriptionSecondary || element.descriptionFi,
         );
+        appendNationalDataElementNote(descriptionCell, code, element.id);
         appendDataElementReferenceCell(row, element.condition, "rules", code, element.id);
         appendDataElementReferenceCell(row, element.codeList, "codelist", code, element.id);
         body.append(row);
@@ -2273,7 +2343,10 @@ async function init() {
     elements.webinarPastCount = document.getElementById("webinar-past-count");
 
     try {
-        content = await fetchJson("./data/content.json");
+        [content, productionReleases] = await Promise.all([
+            fetchJson("./data/content.json"),
+            fetchJson("./production-releases.json"),
+        ]);
         language = detectInitialLanguage();
         const languageSelect = document.getElementById("language-select");
         languageSelect.value = language;

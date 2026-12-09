@@ -1,5 +1,6 @@
 let I18N = {};
 let SITE_DATA = {};
+let PRODUCTION_RELEASES = {};
 
 function t(key, lang) {
     const fallback = I18N.en || {};
@@ -87,6 +88,55 @@ function renderChangelog(lang) {
     });
 }
 
+function renderProductionReleases(lang) {
+    const container = document.getElementById("production-release-items");
+    const releasePage = PRODUCTION_RELEASES.locales?.[lang] || PRODUCTION_RELEASES.locales?.en;
+    if (!container || !releasePage) return;
+
+    const cards = document.createDocumentFragment();
+    for (const release of releasePage.releases) {
+        const card = document.createElement("article");
+        card.className = "production-release-card";
+
+        const label = document.createElement("span");
+        label.className = "production-release-card__label";
+        label.textContent = release.releaseLabel;
+
+        const title = document.createElement("h3");
+        title.textContent = release.releaseTitle;
+        card.append(label, title);
+
+        for (const releaseGroup of release.groups) {
+            const group = document.createElement("section");
+            group.className = "production-release-card__group";
+            const heading = document.createElement("h4");
+            heading.textContent = releaseGroup.title;
+            const list = document.createElement("ul");
+            releaseGroup.items.forEach((text) => {
+                const item = document.createElement("li");
+                item.textContent = text;
+                list.append(item);
+            });
+            group.append(heading, list);
+            card.append(group);
+        }
+
+        if (release.downloadUrl && release.downloadLabel) {
+            const download = document.createElement("a");
+            download.className = "chip";
+            download.href = release.downloadUrl;
+            download.textContent = release.downloadLabel;
+            card.append(download);
+        }
+        cards.append(card);
+    }
+
+    container.replaceChildren(cards);
+    document.querySelectorAll("[data-release-note]").forEach((element) => {
+        element.textContent = releasePage[element.dataset.releaseNote] || "";
+    });
+}
+
 function applyTranslations(lang) {
     document.documentElement.lang = lang;
     document.title = t("pageTitle", lang);
@@ -109,6 +159,7 @@ function applyTranslations(lang) {
 
     renderEnvironmentRows(lang);
     renderChangelog(lang);
+    renderProductionReleases(lang);
 }
 
 async function loadJson(path) {
@@ -123,12 +174,14 @@ async function initPage() {
     document.getElementById("y").textContent = new Date().getFullYear();
 
     try {
-        const [i18nData, siteData] = await Promise.all([
+        const [i18nData, siteData, productionReleases] = await Promise.all([
             loadJson("i18n.json"),
-            loadJson("site-data.json")
+            loadJson("site-data.json"),
+            loadJson("production-releases.json")
         ]);
         I18N = i18nData;
         SITE_DATA = siteData;
+        PRODUCTION_RELEASES = productionReleases;
     } catch (error) {
         console.error("Failed to initialize page data", error);
         return;
@@ -155,4 +208,3 @@ async function initPage() {
 }
 
 initPage();
-

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>AS4 certificate rotation — EMSWe / NEMO</title>
+    <link rel="stylesheet" href="nemo-dev.css">
+    <style>
+        main { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+        section { margin: 2rem 0; }
+        .notice { border-left: 4px solid #b45309; background: #fff7ed; padding: 1rem 1.25rem; }
+        code { overflow-wrap: anywhere; }
+    </style>
+  <link rel="stylesheet" href="/mnsw/new/nemo-site-nav.css">
+</head>
+<body>
+<header class="nemo-site-header" data-nemo-site-nav>
+  <div class="nemo-site-header__inner">
+    <a class="nemo-site-header__brand" href="/mnsw/new/" aria-label="EMSWe · NEMO Developer Hub">
+      <img src="/mnsw/new/favicon.svg" alt="" width="32" height="32">
+      <span>EMSWe · NEMO <small>Developer Hub</small></span>
+    </a>
+    <nav class="nemo-site-header__links" aria-label="Main navigation">
+      <a href="/mnsw/new/">Home</a>
+      <a href="/mnsw/new/quickstart.html">Guides</a>
+      <a href="/mnsw/new/ports/user-guide/index-en.html">Port user guide</a>
+      <a href="/mnsw/new/support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+    <p><a href="./index.html">EMSWe / NEMO Developer Hub</a> · AS4 / RIM</p>
+    <h1>AS4 certificate rotation at the RIM</h1>
+    <p>This operational note records the current Domibus limitation confirmed by the eDelivery team in its response to Finland's CAS questions. It supplements, but does not change, the EMSWe Message Implementation Guide or CAS specifications. Confirm the procedure with NEMO/RIM support before each production change.</p>
+
+    <section aria-labelledby="receiver-limit">
+        <h2 id="receiver-limit">No parallel-key reception</h2>
+        <p>Current Domibus does not support configuring more than one private key for the same party, or multiple public certificates for that party in its truststore. The receiving RIM therefore cannot decrypt AS4 messages addressed to both the old and new certificate at the same time. A keystore alias or PMode setting does not provide a supported workaround.</p>
+        <p>Do not treat an SMP metadata overlap as a zero-downtime rotation mechanism. Publishing old and new ServiceMetadata endpoints can guide a sender's dynamic discovery, but it does not make the receiving RIM accept both private keys. Static senders also continue to use their configured certificate until their own operators update their configuration.</p>
+    </section>
+
+    <section aria-labelledby="metadata">
+        <h2 id="metadata">What SMP metadata overlap does</h2>
+        <p>For Domibus Dynamic Discovery Client (DDC), the endpoint's <code>ActivationDate</code> and <code>ExpirationDate</code> determine whether an endpoint is eligible. If several endpoints are eligible, DDC selects the first one in the ServiceMetadata document. The certificate element's own validity dates are not used by DDC; keep them consistent with the endpoint dates for interoperability with other Access Point implementations.</p>
+        <p>This is sender-side discovery behavior only. It does not configure a second receiving key at Corner 3, and it does not synchronize statically configured senders.</p>
+    </section>
+
+    <section aria-labelledby="procedure">
+        <h2 id="procedure">Current operational approach</h2>
+        <ol>
+            <li>Coordinate the change directly between the RIM operator and the affected sender Access Point operators.</li>
+            <li>Agree which certificate each sender will use and when its PMode/trust configuration and the RIM key will change.</li>
+            <li>Schedule the cut-over in an agreed maintenance window, preferably outside business hours, and test the exchange after the change.</li>
+        </ol>
+        <p class="notice"><strong>Do not assume overlap compatibility.</strong> eDelivery has not defined how response signing or Corner 2 signature validation will work during a future parallel-key period. The feature was accepted as a future development idea, possibly from Domibus 6.0, but no target version or delivery date was confirmed.</p>
+    </section>
+
+    <section aria-labelledby="certificate-types">
+        <h2 id="certificate-types">Keep certificate purposes separate</h2>
+        <p>The CA/Browser Forum schedule for shorter publicly trusted TLS certificate validity applies to TLS certificates. It does not, by itself, set the validity period for an AS4 message-signing/encryption certificate. Confirm which certificate is being rotated and the applicable policy before planning the change.</p>
+    </section>
+
+    <p><a href="./sender-access-point-setup-guide.html#certificates">See the sender Access Point certificate setup guide</a>.</p>
+</main>
+</body>
+</html>

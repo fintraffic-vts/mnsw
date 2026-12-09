@@ -144,6 +144,21 @@
                 <a href="./legacy.html#changelog" data-i18n="home.changelog.link">Avaa muutosloki</a>
             </p>
 
+            <section id="production-releases" class="home-production-releases" aria-labelledby="production-releases-title">
+                <div class="spa-section-heading">
+                    <div>
+                        <span class="spa-eyebrow" data-release-note="eyebrow"></span>
+                        <h2 id="production-releases-title" data-release-note="title"></h2>
+                    </div>
+                    <p data-release-note="intro"></p>
+                </div>
+                <div id="production-release-items" class="home-production-releases__items" aria-live="polite"></div>
+                <div class="home-production-releases__archive">
+                    <h3 data-release-note="archiveTitle"></h3>
+                    <p data-release-note="archiveDescription"></p>
+                </div>
+            </section>
+
             <section class="spa-flow" aria-labelledby="flow-title">
                 <div class="spa-flow__intro">
                     <span class="spa-eyebrow" data-i18n="home.flow.eyebrow">Yhteinen eurooppalainen malli</span>
@@ -196,7 +211,7 @@
             <strong data-i18n="dataElements.source">Lisätiedot ja lähdeaineistot:</strong>
             <div class="data-elements-source__links">
                 <a href="https://emsa.europa.eu/emswe-mig/index.htm" target="_blank" rel="noopener noreferrer" data-i18n="dataElements.emsaLink">EMSA MIG</a>
-                <a href="./NationalSpreadsheetV2.0.1-1.2.xlsx" data-i18n="dataElements.spreadsheetLink">Kansallinen taulukkomalli</a>
+                <a href="./NationalSpreadsheetV2.0.1-1.3.xlsx" data-i18n="dataElements.spreadsheetLink">Kansallinen taulukkomalli</a>
                 <a href="./hs-map.html" data-i18n="dataElements.hsMapLink">HS-koodien vastaavuustaulukko</a>
             </div>
         </div>
@@ -497,7 +512,7 @@ curl -i -X PUT "$BASE/declarant-api/v1/portcalls/$VISIT_ID/formalities/$FORM_TYP
                     <h3 data-i18n="integration.browser.title">NEMOn selainkäyttöliittymä</h3>
                     <p data-i18n="integration.browser.body">Valitse selainkäyttö, jos organisaatiosi käyttäjät tekevät ilmoitukset suoraan Nemossa ilman järjestelmäintegraatiota. Ilmoitukset voi täyttää käyttöliittymässä, EMSA:n harmonisoidulla Excel-pohjalla tai Suomen kansallisella Excel-mallilla. Käyttäjätilit, käyttöoikeudet ja vaiheittaiset ilmoitusohjeet hallitaan virallisissa käyttöohjeissa.</p>
                     <div class="integration-resource-links">
-                        <a href="./NationalSpreadsheetV2.0.1-1.2.xlsx" download data-i18n="integration.browser.nationalSpreadsheet">Lataa Suomen kansallinen Excel-malli</a>
+                        <a href="./NationalSpreadsheetV2.0.1-1.3.xlsx" download data-i18n="integration.browser.nationalSpreadsheet">Lataa Suomen kansallinen Excel-malli</a>
                         <a href="https://www.emsw.fi/fi/nemon-kayttotavat" target="_blank" rel="noopener noreferrer" data-i18n="integration.browser.methods">Vertaa NEMOn käyttötapoja</a>
                         <a href="https://www.emsw.fi/fi/organisaation-lisaaminen-ja-kayttooikeuden-pyytaminen" target="_blank" rel="noopener noreferrer" data-i18n="integration.browser.access">Organisaation lisääminen ja käyttöoikeuden pyytäminen</a>
                         <a href="https://www.emsw.fi/fi/organisaation-kayttajaksi-liittyminen" target="_blank" rel="noopener noreferrer" data-i18n="integration.browser.users">Organisaation käyttäjäksi liittyminen</a>
@@ -684,6 +699,22 @@ curl -i -X PUT "$BASE/declarant-api/v1/portcalls/$VISIT_ID/formalities/$FORM_TYP
                 </article>
             </div>
             <a href="./sender-access-point-setup-guide.html#certificates" data-i18n="integration.security.link">Lue AS4-varmenteiden ohje</a>
+        </section>
+
+        <section id="integration-national-notes" class="integration-section" aria-labelledby="integration-national-notes-title">
+            <h2 id="integration-national-notes-title" data-i18n="integration.nationalNotes.title">Finland-specific integration notes</h2>
+            <div class="integration-cards">
+                <article class="integration-card">
+                    <h3 data-i18n="integration.nationalNotes.as4.title">AS4 certificate rotation</h3>
+                    <p data-i18n="integration.nationalNotes.as4.body">Publishing old and new certificates in SMP metadata does not let the RIM receive messages encrypted with both keys. Coordinate the cut-over with the affected Access Point operators.</p>
+                    <a href="./as4-certificate-rotation-guide.html" data-i18n="integration.nationalNotes.as4.link">Read the AS4 certificate rotation guidance</a>
+                </article>
+                <article class="integration-card">
+                    <h3 data-i18n="integration.nationalNotes.noa.title">Fairway-dues language in a NOA</h3>
+                    <p data-i18n="integration.nationalNotes.noa.body">To select the language of a fairway-dues decision and invoice, set the language identifier in the NOA Remarks field (XML: languageID; JSON: @languageID; FI, SE, or EN).</p>
+                    <a href="./noa-fairway-dues-language.html" data-i18n="integration.nationalNotes.noa.link">Read the NOA language guidance</a>
+                </article>
+            </div>
         </section>
 
         <section id="integration-operations" class="integration-section" aria-labelledby="integration-operations-title">

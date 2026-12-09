@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-26T14:56:26.228217+00:00",
+  "generatedAt": "2026-12-09T08:05:00.161863+00:00",
   "source": "tools/Formalities v2.0.0/docs/excel",
   "description": "Element-level config generated from legacy Formalities v2.0.0 Excel sheets",
   "formalities": {
@@ -5015,6 +5015,405 @@
             "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:OnCarriageLogisticsTransportMovement/ram:ModeCode"
           }
         },
+        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent": {
+          "formality": "CGA",
+          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent",
+          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event",
+          "level": "2",
+          "objectType": "ASBIE",
+          "baseName": "Loading Event",
+          "emsweDataElementId": "",
+          "imoCompendiumId": "",
+          "name": "Loading Event",
+          "labels": {
+            "en": "Loading Event",
+            "fi": "Lastaustapahtuma",
+            "sv": "Lastningsevent"
+          },
+          "descriptions": {
+            "en": "",
+            "fi": "",
+            "sv": "",
+            "base": ""
+          },
+          "type": "",
+          "format": "",
+          "codeList": "",
+          "status": "O",
+          "occurrence": "0..1",
+          "rulesConditionsGuidelinesRaw": "",
+          "ruleRefs": [],
+          "nationalBusinessRuleRefs": [],
+          "finlandWanted": false,
+          "flags": {
+            "partAB": true,
+            "fiPartC": false,
+            "useCaseNoLegalBasis": false,
+            "narrowInfoFilter": true,
+            "hiddenData": true,
+            "msSpecificReq": false
+          },
+          "comments": {
+            "comments": "",
+            "usageGuidanceComments": "",
+            "migChangeNotes": "",
+            "msSpecificReq": ""
+          },
+          "raw": {
+            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event",
+            "Level": "2",
+            "Object type": "ASBIE",
+            "Formality type": "CGA",
+            "MMT base": "Loading Event",
+            "CR type": "ADD",
+            "EMSWe name": "Loading Event",
+            "en": "Loading Event",
+            "fi": "Lastaustapahtuma",
+            "sv": "Lastningsevent",
+            "Status": "O",
+            "Occurrence": "0..1",
+            "Part A/B": "x",
+            "Suppeat tiedot -suodatus": "x",
+            "Tiedon piilotus": "x",
+            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent"
+          }
+        },
+        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation": {
+          "formality": "CGA",
+          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation",
+          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
+          "level": "3",
+          "objectType": "ASBIE",
+          "baseName": "Occurrence Location",
+          "emsweDataElementId": "",
+          "imoCompendiumId": "",
+          "name": "Occurrence Location",
+          "labels": {
+            "en": "Occurrence Location",
+            "fi": "Tapahtuman sijainti",
+            "sv": "H\u00e4ndelseplats"
+          },
+          "descriptions": {
+            "en": "",
+            "fi": "",
+            "sv": "",
+            "base": ""
+          },
+          "type": "",
+          "format": "",
+          "codeList": "",
+          "status": "M",
+          "occurrence": "1..1",
+          "rulesConditionsGuidelinesRaw": "",
+          "ruleRefs": [],
+          "nationalBusinessRuleRefs": [],
+          "finlandWanted": false,
+          "flags": {
+            "partAB": true,
+            "fiPartC": false,
+            "useCaseNoLegalBasis": false,
+            "narrowInfoFilter": true,
+            "hiddenData": true,
+            "msSpecificReq": false
+          },
+          "comments": {
+            "comments": "",
+            "usageGuidanceComments": "",
+            "migChangeNotes": "",
+            "msSpecificReq": ""
+          },
+          "raw": {
+            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
+            "Level": "3",
+            "Object type": "ASBIE",
+            "Formality type": "CGA",
+            "MMT base": "Occurrence Location",
+            "EMSWe name": "Occurrence Location",
+            "en": "Occurrence Location",
+            "fi": "Tapahtuman sijainti",
+            "sv": "H\u00e4ndelseplats",
+            "Status": "M",
+            "Occurrence": "1..1",
+            "Part A/B": "x",
+            "Suppeat tiedot -suodatus": "x",
+            "Tiedon piilotus": "x",
+            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation"
+          }
+        },
+        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID": {
+          "formality": "CGA",
+          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID",
+          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
+          "level": "4",
+          "objectType": "BBIE",
+          "baseName": "ID",
+          "emsweDataElementId": "DE-047-01",
+          "imoCompendiumId": "IMO0117",
+          "name": "Port of loading, coded",
+          "labels": {
+            "en": "Port of loading",
+            "fi": "Lastaussatama",
+            "sv": "Lastningshamn"
+          },
+          "descriptions": {
+            "en": "The port where the cargo was loaded on board the ship.",
+            "fi": "Satama, jossa aine lastattiin alukseen.",
+            "sv": "Den hamn d\u00e4r lasten lastades ombord p\u00e5 fartyget.",
+            "base": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available."
+          },
+          "type": "Code",
+          "format": "an5",
+          "codeList": "UN/LOCODE",
+          "status": "M",
+          "occurrence": "1..1",
+          "rulesConditionsGuidelinesRaw": "NR-CGA-009",
+          "ruleRefs": [
+            "NR-CGA-009"
+          ],
+          "nationalBusinessRuleRefs": [
+            "NR-CGA-009"
+          ],
+          "finlandWanted": true,
+          "flags": {
+            "partAB": true,
+            "fiPartC": false,
+            "useCaseNoLegalBasis": false,
+            "narrowInfoFilter": true,
+            "hiddenData": false,
+            "msSpecificReq": false
+          },
+          "comments": {
+            "comments": "",
+            "usageGuidanceComments": "",
+            "migChangeNotes": "",
+            "msSpecificReq": ""
+          },
+          "raw": {
+            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
+            "Level": "4",
+            "Object type": "BBIE",
+            "Formality type": "CGA",
+            "MMT base": "ID",
+            "EMSWe ID": "DE-047-01",
+            "IMO Compendium": "IMO0117",
+            "UCC Annex B": "1613036000",
+            "EMSWe name": "Port of loading, coded",
+            "en": "Port of loading",
+            "fi": "Lastaussatama",
+            "sv": "Lastningshamn",
+            "Description": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available.",
+            "en description": "The port where the cargo was loaded on board the ship.",
+            "fi description": "Satama, jossa aine lastattiin alukseen.",
+            "sv description": "Den hamn d\u00e4r lasten lastades ombord p\u00e5 fartyget.",
+            "Type": "Code",
+            "Format": "an5",
+            "Code list": "UN/LOCODE",
+            "Status": "M",
+            "Occurrence": "1..1",
+            "Rules, Conditions, Guidelines": "NR-CGA-009",
+            "Part A/B": "x",
+            "Suppeat tiedot -suodatus": "x",
+            "Taulukon sarake": "x",
+            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID"
+          }
+        },
+        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent": {
+          "formality": "CGA",
+          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent",
+          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event",
+          "level": "2",
+          "objectType": "ASBIE",
+          "baseName": "Unloading Event",
+          "emsweDataElementId": "",
+          "imoCompendiumId": "",
+          "name": "Unloading Event",
+          "labels": {
+            "en": "Unloading Event",
+            "fi": "Purkutapahtuma",
+            "sv": "Lossningsevent"
+          },
+          "descriptions": {
+            "en": "",
+            "fi": "",
+            "sv": "",
+            "base": ""
+          },
+          "type": "",
+          "format": "",
+          "codeList": "",
+          "status": "O",
+          "occurrence": "0..1",
+          "rulesConditionsGuidelinesRaw": "",
+          "ruleRefs": [],
+          "nationalBusinessRuleRefs": [],
+          "finlandWanted": false,
+          "flags": {
+            "partAB": true,
+            "fiPartC": false,
+            "useCaseNoLegalBasis": false,
+            "narrowInfoFilter": true,
+            "hiddenData": true,
+            "msSpecificReq": false
+          },
+          "comments": {
+            "comments": "",
+            "usageGuidanceComments": "",
+            "migChangeNotes": "",
+            "msSpecificReq": ""
+          },
+          "raw": {
+            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event",
+            "Level": "2",
+            "Object type": "ASBIE",
+            "Formality type": "CGA",
+            "MMT base": "Unloading Event",
+            "CR type": "ADD",
+            "EMSWe name": "Unloading Event",
+            "en": "Unloading Event",
+            "fi": "Purkutapahtuma",
+            "sv": "Lossningsevent",
+            "Status": "O",
+            "Occurrence": "0..1",
+            "Part A/B": "x",
+            "Suppeat tiedot -suodatus": "x",
+            "Tiedon piilotus": "x",
+            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent"
+          }
+        },
+        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation": {
+          "formality": "CGA",
+          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation",
+          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
+          "level": "3",
+          "objectType": "ASBIE",
+          "baseName": "Occurrence Location",
+          "emsweDataElementId": "",
+          "imoCompendiumId": "",
+          "name": "Occurrence Location",
+          "labels": {
+            "en": "Occurrence Location",
+            "fi": "Tapahtuman sijainti",
+            "sv": "H\u00e4ndelseplats"
+          },
+          "descriptions": {
+            "en": "",
+            "fi": "",
+            "sv": "",
+            "base": ""
+          },
+          "type": "",
+          "format": "",
+          "codeList": "",
+          "status": "M",
+          "occurrence": "1..1",
+          "rulesConditionsGuidelinesRaw": "",
+          "ruleRefs": [],
+          "nationalBusinessRuleRefs": [],
+          "finlandWanted": false,
+          "flags": {
+            "partAB": true,
+            "fiPartC": false,
+            "useCaseNoLegalBasis": false,
+            "narrowInfoFilter": true,
+            "hiddenData": true,
+            "msSpecificReq": false
+          },
+          "comments": {
+            "comments": "",
+            "usageGuidanceComments": "",
+            "migChangeNotes": "",
+            "msSpecificReq": ""
+          },
+          "raw": {
+            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
+            "Level": "3",
+            "Object type": "ASBIE",
+            "Formality type": "CGA",
+            "MMT base": "Occurrence Location",
+            "EMSWe name": "Occurrence Location",
+            "en": "Occurrence Location",
+            "fi": "Tapahtuman sijainti",
+            "sv": "H\u00e4ndelseplats",
+            "Status": "M",
+            "Occurrence": "1..1",
+            "Part A/B": "x",
+            "Suppeat tiedot -suodatus": "x",
+            "Tiedon piilotus": "x",
+            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation"
+          }
+        },
+        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID": {
+          "formality": "CGA",
+          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID",
+          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
+          "level": "4",
+          "objectType": "BBIE",
+          "baseName": "ID",
+          "emsweDataElementId": "DE-047-04",
+          "imoCompendiumId": "IMO0113",
+          "name": "Port of discharge, coded",
+          "labels": {
+            "en": "Port of discharge",
+            "fi": "Purkusatama",
+            "sv": "Lossningshamn"
+          },
+          "descriptions": {
+            "en": "The port where the cargo was unloaded from the ship.",
+            "fi": "Satama, jossa aine purettiin aluksesta.",
+            "sv": "Den hamn d\u00e4r lasten lossades fr\u00e5n fartyget.",
+            "base": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available."
+          },
+          "type": "Code",
+          "format": "an5",
+          "codeList": "UN/LOCODE",
+          "status": "M",
+          "occurrence": "1..1",
+          "rulesConditionsGuidelinesRaw": "",
+          "ruleRefs": [],
+          "nationalBusinessRuleRefs": [],
+          "finlandWanted": true,
+          "flags": {
+            "partAB": true,
+            "fiPartC": false,
+            "useCaseNoLegalBasis": false,
+            "narrowInfoFilter": true,
+            "hiddenData": false,
+            "msSpecificReq": false
+          },
+          "comments": {
+            "comments": "",
+            "usageGuidanceComments": "",
+            "migChangeNotes": "",
+            "msSpecificReq": ""
+          },
+          "raw": {
+            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
+            "Level": "4",
+            "Object type": "BBIE",
+            "Formality type": "CGA",
+            "MMT base": "ID",
+            "EMSWe ID": "DE-047-04",
+            "IMO Compendium": "IMO0113",
+            "UCC Annex B": "1614036000",
+            "EMSWe name": "Port of discharge, coded",
+            "en": "Port of discharge",
+            "fi": "Purkusatama",
+            "sv": "Lossningshamn",
+            "Description": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available.",
+            "en description": "The port where the cargo was unloaded from the ship.",
+            "fi description": "Satama, jossa aine purettiin aluksesta.",
+            "sv description": "Den hamn d\u00e4r lasten lossades fr\u00e5n fartyget.",
+            "Type": "Code",
+            "Format": "an5",
+            "Code list": "UN/LOCODE",
+            "Status": "M",
+            "Occurrence": "1..1",
+            "Part A/B": "x",
+            "Suppeat tiedot -suodatus": "x",
+            "Taulukon sarake": "x",
+            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID"
+          }
+        },
         "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService": {
           "formality": "CGA",
           "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService",
@@ -5049,8 +5448,8 @@
             "partAB": false,
             "fiPartC": false,
             "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": false,
-            "hiddenData": false,
+            "narrowInfoFilter": true,
+            "hiddenData": true,
             "msSpecificReq": false
           },
           "comments": {
@@ -5071,6 +5470,8 @@
             "sv": "Krav p\u00e5 tj\u00e4nster i samband med s\u00e4ndningen",
             "Status": "O",
             "Occurrence": "0..1",
+            "Suppeat tiedot -suodatus": "x",
+            "Tiedon piilotus": "x",
             "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService"
           }
         },
@@ -5245,8 +5646,8 @@
             "partAB": false,
             "fiPartC": false,
             "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": false,
-            "hiddenData": false,
+            "narrowInfoFilter": true,
+            "hiddenData": true,
             "msSpecificReq": false
           },
           "comments": {
@@ -5268,6 +5669,8 @@
             "sv": "Fakturamottagare",
             "Status": "O",
             "Occurrence": "0..1",
+            "Suppeat tiedot -suodatus": "x",
+            "Tiedon piilotus": "x",
             "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty"
           }
         },
@@ -5305,8 +5708,8 @@
             "partAB": false,
             "fiPartC": false,
             "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": false,
-            "hiddenData": false,
+            "narrowInfoFilter": true,
+            "hiddenData": true,
             "msSpecificReq": false
           },
           "comments": {
@@ -5327,75 +5730,9 @@
             "sv": "Postal adress",
             "Status": "O",
             "Occurrence": "0..1",
+            "Suppeat tiedot -suodatus": "x",
+            "Tiedon piilotus": "x",
             "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress"
-          }
-        },
-        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:CountryID": {
-          "formality": "CGA",
-          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:CountryID",
-          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Transport. Transport_ Service/Transport_ Service. Invoicee. Trade_ Party/Trade_ Party. Postal. Trade_ Address/Trade_ Address. Country. Identifier",
-          "level": "5",
-          "objectType": "BBIE",
-          "baseName": "Country Code",
-          "emsweDataElementId": "DE-047-26",
-          "imoCompendiumId": "",
-          "name": "Invoicee country, coded",
-          "labels": {
-            "en": "Invoicee country",
-            "fi": "Laskutettavan maa",
-            "sv": "Fakturamottagarens land"
-          },
-          "descriptions": {
-            "en": "The country of the invoicee for the transport service.",
-            "fi": "Kuljetuspalvelun laskutusmaa.",
-            "sv": "Transporttj\u00e4nstens fakturamottagares land.",
-            "base": "A code identifying of the country of the invoicee for the transport service."
-          },
-          "type": "Code",
-          "format": "a2",
-          "codeList": "ISO 3166-1 alpha-2 code (UN/EDIFACT codes 3207)",
-          "status": "O",
-          "occurrence": "0..1",
-          "rulesConditionsGuidelinesRaw": "",
-          "ruleRefs": [],
-          "nationalBusinessRuleRefs": [],
-          "finlandWanted": false,
-          "flags": {
-            "partAB": false,
-            "fiPartC": false,
-            "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": false,
-            "hiddenData": false,
-            "msSpecificReq": true
-          },
-          "comments": {
-            "comments": "",
-            "usageGuidanceComments": "",
-            "migChangeNotes": "",
-            "msSpecificReq": "PL"
-          },
-          "raw": {
-            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Transport. Transport_ Service/Transport_ Service. Invoicee. Trade_ Party/Trade_ Party. Postal. Trade_ Address/Trade_ Address. Country. Identifier",
-            "Level": "5",
-            "Object type": "BBIE",
-            "Formality type": "CGA",
-            "MMT base": "Country Code",
-            "EMSWe ID": "DE-047-26",
-            "EMSWe name": "Invoicee country, coded",
-            "en": "Invoicee country",
-            "fi": "Laskutettavan maa",
-            "sv": "Fakturamottagarens land",
-            "Description": "A code identifying of the country of the invoicee for the transport service.",
-            "en description": "The country of the invoicee for the transport service.",
-            "fi description": "Kuljetuspalvelun laskutusmaa.",
-            "sv description": "Transporttj\u00e4nstens fakturamottagares land.",
-            "Type": "Code",
-            "Format": "a2",
-            "Code list": "ISO 3166-1 alpha-2 code (UN/EDIFACT codes 3207)",
-            "Status": "O",
-            "Occurrence": "0..1",
-            "MS specific req": "PL",
-            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:CountryID"
           }
         },
         "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:FreeForm": {
@@ -5427,12 +5764,12 @@
           "rulesConditionsGuidelinesRaw": "",
           "ruleRefs": [],
           "nationalBusinessRuleRefs": [],
-          "finlandWanted": false,
+          "finlandWanted": true,
           "flags": {
             "partAB": false,
             "fiPartC": false,
             "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": false,
+            "narrowInfoFilter": true,
             "hiddenData": false,
             "msSpecificReq": true
           },
@@ -5461,8 +5798,78 @@
             "Format": "an..256",
             "Status": "O",
             "Occurrence": "0..1",
+            "Suppeat tiedot -suodatus": "x",
             "MS specific req": "PL",
             "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:FreeForm"
+          }
+        },
+        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:CountryID": {
+          "formality": "CGA",
+          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:CountryID",
+          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Transport. Transport_ Service/Transport_ Service. Invoicee. Trade_ Party/Trade_ Party. Postal. Trade_ Address/Trade_ Address. Country. Identifier",
+          "level": "5",
+          "objectType": "BBIE",
+          "baseName": "Country Code",
+          "emsweDataElementId": "DE-047-26",
+          "imoCompendiumId": "",
+          "name": "Invoicee country, coded",
+          "labels": {
+            "en": "Invoicee country",
+            "fi": "Laskutettavan maa",
+            "sv": "Fakturamottagarens land"
+          },
+          "descriptions": {
+            "en": "The country of the invoicee for the transport service.",
+            "fi": "Kuljetuspalvelun laskutusmaa.",
+            "sv": "Transporttj\u00e4nstens fakturamottagares land.",
+            "base": "A code identifying of the country of the invoicee for the transport service."
+          },
+          "type": "Code",
+          "format": "a2",
+          "codeList": "ISO 3166-1 alpha-2 code (UN/EDIFACT codes 3207)",
+          "status": "O",
+          "occurrence": "0..1",
+          "rulesConditionsGuidelinesRaw": "",
+          "ruleRefs": [],
+          "nationalBusinessRuleRefs": [],
+          "finlandWanted": true,
+          "flags": {
+            "partAB": false,
+            "fiPartC": false,
+            "useCaseNoLegalBasis": false,
+            "narrowInfoFilter": true,
+            "hiddenData": false,
+            "msSpecificReq": true
+          },
+          "comments": {
+            "comments": "",
+            "usageGuidanceComments": "",
+            "migChangeNotes": "",
+            "msSpecificReq": "PL"
+          },
+          "raw": {
+            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Transport. Transport_ Service/Transport_ Service. Invoicee. Trade_ Party/Trade_ Party. Postal. Trade_ Address/Trade_ Address. Country. Identifier",
+            "Level": "5",
+            "Object type": "BBIE",
+            "Formality type": "CGA",
+            "MMT base": "Country Code",
+            "EMSWe ID": "DE-047-26",
+            "EMSWe name": "Invoicee country, coded",
+            "en": "Invoicee country",
+            "fi": "Laskutettavan maa",
+            "sv": "Fakturamottagarens land",
+            "Description": "A code identifying of the country of the invoicee for the transport service.",
+            "en description": "The country of the invoicee for the transport service.",
+            "fi description": "Kuljetuspalvelun laskutusmaa.",
+            "sv description": "Transporttj\u00e4nstens fakturamottagares land.",
+            "Type": "Code",
+            "Format": "a2",
+            "Code list": "ISO 3166-1 alpha-2 code (UN/EDIFACT codes 3207)",
+            "Status": "O",
+            "Occurrence": "0..1",
+            "Suppeat tiedot -suodatus": "x",
+            "MS specific req": "PL",
+            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportService/ram:InvoiceeTradeParty/ram:PostalTradeAddress/ram:CountryID"
           }
         },
         "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportServicesBuyerTradeParty": {
@@ -6757,405 +7164,6 @@
             "Occurrence": "0..1",
             "MS specific req": "IE",
             "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:TransportServicesBuyerTradeParty/ram:OwnedCreditorFinancialAccount/ram:ProprietaryID"
-          }
-        },
-        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent": {
-          "formality": "CGA",
-          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent",
-          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event",
-          "level": "2",
-          "objectType": "ASBIE",
-          "baseName": "Loading Event",
-          "emsweDataElementId": "",
-          "imoCompendiumId": "",
-          "name": "Loading Event",
-          "labels": {
-            "en": "Loading Event",
-            "fi": "Lastaustapahtuma",
-            "sv": "Lastningsevent"
-          },
-          "descriptions": {
-            "en": "",
-            "fi": "",
-            "sv": "",
-            "base": ""
-          },
-          "type": "",
-          "format": "",
-          "codeList": "",
-          "status": "O",
-          "occurrence": "0..1",
-          "rulesConditionsGuidelinesRaw": "",
-          "ruleRefs": [],
-          "nationalBusinessRuleRefs": [],
-          "finlandWanted": false,
-          "flags": {
-            "partAB": true,
-            "fiPartC": false,
-            "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": true,
-            "hiddenData": true,
-            "msSpecificReq": false
-          },
-          "comments": {
-            "comments": "",
-            "usageGuidanceComments": "",
-            "migChangeNotes": "",
-            "msSpecificReq": ""
-          },
-          "raw": {
-            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event",
-            "Level": "2",
-            "Object type": "ASBIE",
-            "Formality type": "CGA",
-            "MMT base": "Loading Event",
-            "CR type": "ADD",
-            "EMSWe name": "Loading Event",
-            "en": "Loading Event",
-            "fi": "Lastaustapahtuma",
-            "sv": "Lastningsevent",
-            "Status": "O",
-            "Occurrence": "0..1",
-            "Part A/B": "x",
-            "Suppeat tiedot -suodatus": "x",
-            "Tiedon piilotus": "x",
-            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent"
-          }
-        },
-        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation": {
-          "formality": "CGA",
-          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation",
-          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
-          "level": "3",
-          "objectType": "ASBIE",
-          "baseName": "Occurrence Location",
-          "emsweDataElementId": "",
-          "imoCompendiumId": "",
-          "name": "Occurrence Location",
-          "labels": {
-            "en": "Occurrence Location",
-            "fi": "Tapahtuman sijainti",
-            "sv": "H\u00e4ndelseplats"
-          },
-          "descriptions": {
-            "en": "",
-            "fi": "",
-            "sv": "",
-            "base": ""
-          },
-          "type": "",
-          "format": "",
-          "codeList": "",
-          "status": "M",
-          "occurrence": "1..1",
-          "rulesConditionsGuidelinesRaw": "",
-          "ruleRefs": [],
-          "nationalBusinessRuleRefs": [],
-          "finlandWanted": false,
-          "flags": {
-            "partAB": true,
-            "fiPartC": false,
-            "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": true,
-            "hiddenData": true,
-            "msSpecificReq": false
-          },
-          "comments": {
-            "comments": "",
-            "usageGuidanceComments": "",
-            "migChangeNotes": "",
-            "msSpecificReq": ""
-          },
-          "raw": {
-            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
-            "Level": "3",
-            "Object type": "ASBIE",
-            "Formality type": "CGA",
-            "MMT base": "Occurrence Location",
-            "EMSWe name": "Occurrence Location",
-            "en": "Occurrence Location",
-            "fi": "Tapahtuman sijainti",
-            "sv": "H\u00e4ndelseplats",
-            "Status": "M",
-            "Occurrence": "1..1",
-            "Part A/B": "x",
-            "Suppeat tiedot -suodatus": "x",
-            "Tiedon piilotus": "x",
-            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation"
-          }
-        },
-        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID": {
-          "formality": "CGA",
-          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID",
-          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
-          "level": "4",
-          "objectType": "BBIE",
-          "baseName": "ID",
-          "emsweDataElementId": "DE-047-01",
-          "imoCompendiumId": "IMO0117",
-          "name": "Port of loading, coded",
-          "labels": {
-            "en": "Port of loading",
-            "fi": "Lastaussatama",
-            "sv": "Lastningshamn"
-          },
-          "descriptions": {
-            "en": "The port where the cargo was loaded on board the ship.",
-            "fi": "Satama, jossa aine lastattiin alukseen.",
-            "sv": "Den hamn d\u00e4r lasten lastades ombord p\u00e5 fartyget.",
-            "base": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available."
-          },
-          "type": "Code",
-          "format": "an5",
-          "codeList": "UN/LOCODE",
-          "status": "M",
-          "occurrence": "1..1",
-          "rulesConditionsGuidelinesRaw": "NR-CGA-009",
-          "ruleRefs": [
-            "NR-CGA-009"
-          ],
-          "nationalBusinessRuleRefs": [
-            "NR-CGA-009"
-          ],
-          "finlandWanted": true,
-          "flags": {
-            "partAB": true,
-            "fiPartC": false,
-            "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": true,
-            "hiddenData": false,
-            "msSpecificReq": false
-          },
-          "comments": {
-            "comments": "",
-            "usageGuidanceComments": "",
-            "migChangeNotes": "",
-            "msSpecificReq": ""
-          },
-          "raw": {
-            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Loading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
-            "Level": "4",
-            "Object type": "BBIE",
-            "Formality type": "CGA",
-            "MMT base": "ID",
-            "EMSWe ID": "DE-047-01",
-            "IMO Compendium": "IMO0117",
-            "UCC Annex B": "1613036000",
-            "EMSWe name": "Port of loading, coded",
-            "en": "Port of loading",
-            "fi": "Lastaussatama",
-            "sv": "Lastningshamn",
-            "Description": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available.",
-            "en description": "The port where the cargo was loaded on board the ship.",
-            "fi description": "Satama, jossa aine lastattiin alukseen.",
-            "sv description": "Den hamn d\u00e4r lasten lastades ombord p\u00e5 fartyget.",
-            "Type": "Code",
-            "Format": "an5",
-            "Code list": "UN/LOCODE",
-            "Status": "M",
-            "Occurrence": "1..1",
-            "Rules, Conditions, Guidelines": "NR-CGA-009",
-            "Part A/B": "x",
-            "Suppeat tiedot -suodatus": "x",
-            "Taulukon sarake": "x",
-            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:LoadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID"
-          }
-        },
-        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent": {
-          "formality": "CGA",
-          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent",
-          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event",
-          "level": "2",
-          "objectType": "ASBIE",
-          "baseName": "Unloading Event",
-          "emsweDataElementId": "",
-          "imoCompendiumId": "",
-          "name": "Unloading Event",
-          "labels": {
-            "en": "Unloading Event",
-            "fi": "Purkutapahtuma",
-            "sv": "Lossningsevent"
-          },
-          "descriptions": {
-            "en": "",
-            "fi": "",
-            "sv": "",
-            "base": ""
-          },
-          "type": "",
-          "format": "",
-          "codeList": "",
-          "status": "O",
-          "occurrence": "0..1",
-          "rulesConditionsGuidelinesRaw": "",
-          "ruleRefs": [],
-          "nationalBusinessRuleRefs": [],
-          "finlandWanted": false,
-          "flags": {
-            "partAB": true,
-            "fiPartC": false,
-            "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": true,
-            "hiddenData": true,
-            "msSpecificReq": false
-          },
-          "comments": {
-            "comments": "",
-            "usageGuidanceComments": "",
-            "migChangeNotes": "",
-            "msSpecificReq": ""
-          },
-          "raw": {
-            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event",
-            "Level": "2",
-            "Object type": "ASBIE",
-            "Formality type": "CGA",
-            "MMT base": "Unloading Event",
-            "CR type": "ADD",
-            "EMSWe name": "Unloading Event",
-            "en": "Unloading Event",
-            "fi": "Purkutapahtuma",
-            "sv": "Lossningsevent",
-            "Status": "O",
-            "Occurrence": "0..1",
-            "Part A/B": "x",
-            "Suppeat tiedot -suodatus": "x",
-            "Tiedon piilotus": "x",
-            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent"
-          }
-        },
-        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation": {
-          "formality": "CGA",
-          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation",
-          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
-          "level": "3",
-          "objectType": "ASBIE",
-          "baseName": "Occurrence Location",
-          "emsweDataElementId": "",
-          "imoCompendiumId": "",
-          "name": "Occurrence Location",
-          "labels": {
-            "en": "Occurrence Location",
-            "fi": "Tapahtuman sijainti",
-            "sv": "H\u00e4ndelseplats"
-          },
-          "descriptions": {
-            "en": "",
-            "fi": "",
-            "sv": "",
-            "base": ""
-          },
-          "type": "",
-          "format": "",
-          "codeList": "",
-          "status": "M",
-          "occurrence": "1..1",
-          "rulesConditionsGuidelinesRaw": "",
-          "ruleRefs": [],
-          "nationalBusinessRuleRefs": [],
-          "finlandWanted": false,
-          "flags": {
-            "partAB": true,
-            "fiPartC": false,
-            "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": true,
-            "hiddenData": true,
-            "msSpecificReq": false
-          },
-          "comments": {
-            "comments": "",
-            "usageGuidanceComments": "",
-            "migChangeNotes": "",
-            "msSpecificReq": ""
-          },
-          "raw": {
-            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location",
-            "Level": "3",
-            "Object type": "ASBIE",
-            "Formality type": "CGA",
-            "MMT base": "Occurrence Location",
-            "EMSWe name": "Occurrence Location",
-            "en": "Occurrence Location",
-            "fi": "Tapahtuman sijainti",
-            "sv": "H\u00e4ndelseplats",
-            "Status": "M",
-            "Occurrence": "1..1",
-            "Part A/B": "x",
-            "Suppeat tiedot -suodatus": "x",
-            "Tiedon piilotus": "x",
-            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation"
-          }
-        },
-        "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID": {
-          "formality": "CGA",
-          "path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID",
-          "mmtPath": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
-          "level": "4",
-          "objectType": "BBIE",
-          "baseName": "ID",
-          "emsweDataElementId": "DE-047-04",
-          "imoCompendiumId": "IMO0113",
-          "name": "Port of discharge, coded",
-          "labels": {
-            "en": "Port of discharge",
-            "fi": "Purkusatama",
-            "sv": "Lossningshamn"
-          },
-          "descriptions": {
-            "en": "The port where the cargo was unloaded from the ship.",
-            "fi": "Satama, jossa aine purettiin aluksesta.",
-            "sv": "Den hamn d\u00e4r lasten lossades fr\u00e5n fartyget.",
-            "base": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available."
-          },
-          "type": "Code",
-          "format": "an5",
-          "codeList": "UN/LOCODE",
-          "status": "M",
-          "occurrence": "1..1",
-          "rulesConditionsGuidelinesRaw": "",
-          "ruleRefs": [],
-          "nationalBusinessRuleRefs": [],
-          "finlandWanted": true,
-          "flags": {
-            "partAB": true,
-            "fiPartC": false,
-            "useCaseNoLegalBasis": false,
-            "narrowInfoFilter": true,
-            "hiddenData": false,
-            "msSpecificReq": false
-          },
-          "comments": {
-            "comments": "",
-            "usageGuidanceComments": "",
-            "migChangeNotes": "",
-            "msSpecificReq": ""
-          },
-          "raw": {
-            "MMT path": "BSP Master. Details/BSP Master. Specified. Supply Chain_ Consignment/Supply Chain_ Consignment. Unloading. Transport_ Event/Transport_ Event. Occurrence. Logistics_ Location/Logistics_ Location. Identification. Identifier",
-            "Level": "4",
-            "Object type": "BBIE",
-            "Formality type": "CGA",
-            "MMT base": "ID",
-            "EMSWe ID": "DE-047-04",
-            "IMO Compendium": "IMO0113",
-            "UCC Annex B": "1614036000",
-            "EMSWe name": "Port of discharge, coded",
-            "en": "Port of discharge",
-            "fi": "Purkusatama",
-            "sv": "Lossningshamn",
-            "Description": "A code representing the port where the cargo was loaded on board the ship.\nCUSTOMS:\nIdentification of the seaport, airport, freight terminal, rail station or other place at which the goods are loaded onto the means of transport being used for their carriage, including the country where it is located. Where available, coded information shall be provided for the identification of the location. In case there is no UN/LOCODE available for the location concerned, the country code shall be followed by the name of the place, with the maximum level of precision available.",
-            "en description": "The port where the cargo was unloaded from the ship.",
-            "fi description": "Satama, jossa aine purettiin aluksesta.",
-            "sv description": "Den hamn d\u00e4r lasten lossades fr\u00e5n fartyget.",
-            "Type": "Code",
-            "Format": "an5",
-            "Code list": "UN/LOCODE",
-            "Status": "M",
-            "Occurrence": "1..1",
-            "Part A/B": "x",
-            "Suppeat tiedot -suodatus": "x",
-            "Taulukon sarake": "x",
-            "XSD path": "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:UnloadingTransportEvent/ram:OccurrenceLogisticsLocation/ram:ID"
           }
         },
         "/env:Envelope/cga:CGA/cga:SpecifiedSupplyChainConsignment/ram:CustomsAssociatedManifestDocument": {

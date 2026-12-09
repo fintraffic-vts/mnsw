@@ -9,12 +9,12 @@
 | --- | --- | --- | --- | --- | --- |
 | ATA | [Section](#formality-ata) | 12 | 3 | 6 | 5 |
 | ATD | [Section](#formality-atd) | 11 | 2 | 6 | 4 |
-| CGA | [Section](#formality-cga) | 180 | 18 | 31 | 148 |
+| CGA | [Section](#formality-cga) | 180 | 20 | 31 | 148 |
 | CGD | [Section](#formality-cgd) | 148 | 18 | 31 | 116 |
 | COA | [Section](#formality-coa) | 3 | 1 | 1 | 1 |
 | CRT | [Section](#formality-crt) | 31 | 12 | 7 | 23 |
-| CWA | [Section](#formality-cwa) | 50 | 16 | 27 | 22 |
-| CWD | [Section](#formality-cwd) | 50 | 17 | 27 | 22 |
+| CWA | [Section](#formality-cwa) | 50 | 17 | 27 | 22 |
+| CWD | [Section](#formality-cwd) | 50 | 18 | 27 | 22 |
 | DUE | [Section](#formality-due) | 35 | 15 | 7 | 27 |
 | EFF | [Section](#formality-eff) | 14 | 7 | 9 | 4 |
 | FRM | [Section](#formality-frm) | 0 | 0 | 0 | 0 |
@@ -58,7 +58,7 @@
 ## CGA
 
 - All elements: 180
-- Narrow (Suppeat): 18
+- Narrow (Suppeat): 20
 - Required: 31
 - Optional: 148
 
@@ -90,7 +90,7 @@
 ## CWA
 
 - All elements: 50
-- Narrow (Suppeat): 16
+- Narrow (Suppeat): 17
 - Required: 27
 - Optional: 22
 
@@ -98,7 +98,7 @@
 ## CWD
 
 - All elements: 50
-- Narrow (Suppeat): 17
+- Narrow (Suppeat): 18
 - Required: 27
 - Optional: 22
 

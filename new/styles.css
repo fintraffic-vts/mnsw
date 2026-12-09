@@ -458,6 +458,98 @@
     text-underline-offset: 0.2em;
 }
 
+.home-production-releases {
+    margin: 0 0 3.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid #cfe0e7;
+    border-radius: 0.3rem;
+    background: #f2f8fd;
+}
+
+.home-production-releases .spa-section-heading {
+    margin-bottom: 1.25rem;
+}
+
+.home-production-releases__items {
+    display: grid;
+    gap: 1rem;
+}
+
+.home-production-releases .spa-section-heading h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.home-production-release {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1.5rem;
+    border: 1px dashed #cbd9df;
+    border-radius: 0.3rem;
+    background: var(--background);
+}
+
+.home-production-release__label {
+    grid-column: 1 / -1;
+    width: fit-content;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: #fff3e0;
+    color: #854900;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.home-production-release h3,
+.home-production-release h4,
+.home-production-release ul,
+.home-production-releases__archive h3,
+.home-production-releases__archive p {
+    margin: 0;
+}
+
+.home-production-release h3 {
+    grid-column: 1 / -1;
+    color: var(--foreground);
+}
+
+.home-production-release h4,
+.home-production-releases__archive h3 {
+    margin-bottom: 0.35rem;
+    color: var(--foreground);
+    font-size: 0.95rem;
+}
+
+.home-production-release__group {
+    grid-column: 1 / -1;
+}
+
+.home-production-release__group ul {
+    padding-left: 1.2rem;
+    color: var(--secondary-gray);
+}
+
+.home-production-release__group li + li {
+    margin-top: 0.45rem;
+}
+
+.home-production-release .home-production-release__download {
+    grid-column: 1 / -1;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.home-production-releases__archive p {
+    color: var(--secondary-gray);
+}
+
+.home-production-releases__archive {
+    margin-top: 1.5rem;
+}
+
 .spa-card {
     display: flex;
     flex-direction: column;
@@ -2223,6 +2315,10 @@
 
     .spa-hero__art-label {
         bottom: 2.5rem;
+    }
+
+    .home-production-release {
+        grid-template-columns: 1fr;
     }
 
     .spa-section-heading {
