@@ -187,6 +187,10 @@
       "href": "/mnsw/new/schema/2010/SEC_2.0.1.0.json"
     },
     {
+      "code": "SSA",
+      "href": "/mnsw/new/schema/2010/SSA_2.0.1.0.json"
+    },
+    {
       "code": "SHP",
       "href": "/mnsw/new/schema/2010/SHP_2.0.1.0.json"
     },
