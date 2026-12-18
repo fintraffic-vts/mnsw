@@ -149,7 +149,7 @@ sequenceDiagram
             <li>Receiver certificate and issuing CA chain in the Domibus truststore. MNSW delivers its public AS4 certificate for each environment (for DEV: <code>mnsw-dev.mnsw.fi.cer</code>).</li>
             <li>Your public AS4 certificate sent to MNSW, so that it can be added to the MNSW truststore.</li>
             <li>DNS name of your Access Point and the source IP addresses it sends from, sent to MNSW for firewall openings on both sides.</li>
-            <li>Domibus security policy alias that implements the agreed AS4 signing and encryption profile.</li>
+            <li>Domibus security policy alias that implements the agreed AS4 security profile. Confirm whether message-level encryption is required for the target environment.</li>
             <li>Message retention requirements suitable for the environment and operational support model.</li>
         </ul>
 
@@ -372,8 +372,8 @@ flowchart LR
             <li>Promote the reviewed environment-specific configuration to production using change control.</li>
         </ol>
 
-        <div class="callout success">
-            <strong>Expected result:</strong> Domibus resolves the outbound request to <code>rim-leg1</code>, signs and encrypts it with the configured policy, sends it to the C3 endpoint, and resolves the inbound <code>emswe-formality-response</code> to <code>rim-leg2</code>.
+        <div class="callout warning">
+            <strong>Security-profile check:</strong> Domibus resolves the outbound request to <code>rim-leg1</code> and the inbound response to <code>rim-leg2</code>. AS4 message signing is required. This example does not determine how requirement E2 of Commission Implementing Regulation (EU) 2026/1233 applies to message-level AS4 encryption; TLS protects data in transit. Follow the current Finland profile and confirm the applicable policy with MNSW/RIM support before changing a production PMode.
         </div>
 
         <h2 id="checklist">8. Production readiness checklist</h2>
@@ -397,7 +397,6 @@ flowchart LR
         <h2>Related documentation</h2>
         <ul>
             <li><a href="sender-access-point-setup-guide.html">EMSWe RIM Sender Integration – Access Point Setup Guide</a></li>
-            <li><a href="FinlandEMSWeDomibusSenderIntegrationGuide.pdf">Finland EMSWe Domibus Sender Integration Guide (PDF)</a></li>
             <li><a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Domibus" target="_blank" rel="noopener noreferrer">European Commission Domibus documentation</a></li>
             <li><a href="https://webgate.ec.europa.eu/fpfis/wikis/spaces/EMSWE/pages/2249951047/RIM+v3.3.0+Integration+Guidance" target="_blank" rel="noopener noreferrer">EMSA – RIM v3.3.0 Integration Guidance</a> (chapter 6: AS4 UserMessage example with the Domibus WS plugin)</li>
             <li><a href="https://docs.oasis-open.org/ebxml-msg/ebms/v3.0/profiles/AS4-profile/v1.0/os/AS4-profile-v1.0-os.html" target="_blank" rel="noopener noreferrer">OASIS AS4 Profile of ebMS 3.0 v1.0</a></li>

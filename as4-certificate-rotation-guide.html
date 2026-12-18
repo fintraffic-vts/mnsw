@@ -31,18 +31,18 @@
 <main>
     <p><a href="./index.html">EMSWe / NEMO Developer Hub</a> · AS4 / RIM</p>
     <h1>AS4 certificate rotation at the RIM</h1>
-    <p>This operational note records the current Domibus limitation confirmed by the eDelivery team in its response to Finland's CAS questions. It supplements, but does not change, the EMSWe Message Implementation Guide or CAS specifications. Confirm the procedure with NEMO/RIM support before each production change.</p>
+    <p>This operational note describes the current Domibus key-rotation limitation and its impact on static and dynamic discovery. It supplements, but does not replace, the EMSWe Message Implementation Guide or CAS specifications. Confirm the procedure with NEMO/RIM support before each production change.</p>
 
     <section aria-labelledby="receiver-limit">
         <h2 id="receiver-limit">No parallel-key reception</h2>
-        <p>Current Domibus does not support configuring more than one private key for the same party, or multiple public certificates for that party in its truststore. The receiving RIM therefore cannot decrypt AS4 messages addressed to both the old and new certificate at the same time. A keystore alias or PMode setting does not provide a supported workaround.</p>
+        <p>The current RIM/Domibus setup does not support concurrent use of multiple private keys for the same party. For message-level encryption, this means the receiving RIM cannot decrypt messages addressed to both the old and new certificate at the same time. This does not establish a limitation on truststore entries used to validate sender signatures; treat signature-certificate trust separately and confirm it with support if relevant.</p>
         <p>Do not treat an SMP metadata overlap as a zero-downtime rotation mechanism. Publishing old and new ServiceMetadata endpoints can guide a sender's dynamic discovery, but it does not make the receiving RIM accept both private keys. Static senders also continue to use their configured certificate until their own operators update their configuration.</p>
     </section>
 
     <section aria-labelledby="metadata">
         <h2 id="metadata">What SMP metadata overlap does</h2>
         <p>For Domibus Dynamic Discovery Client (DDC), the endpoint's <code>ActivationDate</code> and <code>ExpirationDate</code> determine whether an endpoint is eligible. If several endpoints are eligible, DDC selects the first one in the ServiceMetadata document. The certificate element's own validity dates are not used by DDC; keep them consistent with the endpoint dates for interoperability with other Access Point implementations.</p>
-        <p>This is sender-side discovery behavior only. It does not configure a second receiving key at Corner 3, and it does not synchronize statically configured senders.</p>
+        <p>This is sender-side discovery behavior only. It does not configure a second receiving key at Corner 3, and it does not synchronize statically configured senders. These technical notes do not establish whether Finland permits static discovery first in production or set the CAS/SMP publication deadline. Confirm those regulatory and national rollout requirements separately.</p>
     </section>
 
     <section aria-labelledby="procedure">
@@ -52,7 +52,7 @@
             <li>Agree which certificate each sender will use and when its PMode/trust configuration and the RIM key will change.</li>
             <li>Schedule the cut-over in an agreed maintenance window, preferably outside business hours, and test the exchange after the change.</li>
         </ol>
-        <p class="notice"><strong>Do not assume overlap compatibility.</strong> eDelivery has not defined how response signing or Corner 2 signature validation will work during a future parallel-key period. The feature was accepted as a future development idea, possibly from Domibus 6.0, but no target version or delivery date was confirmed.</p>
+        <p class="notice"><strong>Do not assume overlap compatibility.</strong> eDelivery has not defined how response signing or Corner 2 signature validation will work during a future parallel-key period. No release version or delivery date for parallel-key support is specified. Treat the feature as unavailable unless an official Domibus release note confirms support for the deployed version.</p>
     </section>
 
     <section aria-labelledby="certificate-types">

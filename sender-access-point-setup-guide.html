@@ -82,8 +82,11 @@
 
         <blockquote>
             <p><strong>Who this is for.</strong> Declarants and Data Service Providers who want to submit EMSWe formalities to the Finnish Maritime National Single Window (MNSW) through the Reporting Interface Module (RIM) over eDelivery AS4.</p>
-            <p style="margin-bottom:0">This page gives the Finland-specific values you need to get started. The authoritative EU-level specification is EMSA's <a href="https://webgate.ec.europa.eu/fpfis/wikis/spaces/EMSWE/pages/2249951047/RIM+v3.3.0+Integration+Guidance" target="_blank" rel="noopener noreferrer">RIM v3.3.0 Integration Guidance</a>. Finland's detailed requirements are in the <a href="FinlandEMSWeDomibusSenderIntegrationGuide.pdf">Finland EMSWe Domibus Sender Integration Guide (PDF)</a>.</p>
+            <p style="margin-bottom:0">This page gives the Finland-specific values you need to get started. The EU-level reference is EMSA's <a href="https://webgate.ec.europa.eu/fpfis/wikis/spaces/EMSWE/pages/2249951047/RIM+v3.3.0+Integration+Guidance" target="_blank" rel="noopener noreferrer">RIM Integration Guidance</a>. For a sender-side Domibus PMode example, see the <a href="domibus-pmode-configuration-guide.html">PMode Configuration Guide</a>. Confirm environment-specific values with MNSW during onboarding.</p>
         </blockquote>
+        <div class="callout warning">
+            <strong>Production security requirements.</strong> Production AS4 and TLS certificates must be issued by publicly trusted CAs; self-signed and private-CA certificates are not accepted. RIM 3.4.0 is expected to require 128-bit minimum strength (RSA ≥ 3072 bits or ECC ≥ 256 bits). The current Finland RIM profile uses AS4 message signing and TLS for C2–C3 transport security, not AS4 message-level encryption. Confirm the effective date, transition period, and sender Access Point applicability of the RIM 3.4.0 requirements before selecting certificates or changing a production PMode.
+        </div>
 
         <nav class="toc card" aria-labelledby="toc-title">
             <h2 id="toc-title" style="margin-top:0">On this page</h2>
@@ -182,6 +185,9 @@ flowchart LR
             </table>
         </div>
         <p>STG and production party details are delivered once DEV connectivity works. See also the <a href="domibus-pmode-configuration-guide.html#finland-c3">Finland C3 environment table</a> in the PMode guide.</p>
+        <div class="callout info">
+            <strong>Discovery mode.</strong> The DEV party details on this page use static address discovery, with the receiver configured in the sender's PMode. Dynamic discovery through the Common Addressing Service (CAS) is an alternative when the Member State publishes its RIM service metadata and the sender's Access Point supports eDelivery discovery. Confirm CAS availability and the required configuration with MNSW; do not assume it is enabled for an environment.
+        </div>
 
         <!-- 4 -->
         <h2 id="uram">4. Access and URAM registration</h2>
@@ -204,7 +210,7 @@ flowchart LR
             <table>
                 <thead><tr><th>Certificate</th><th>Used by</th><th>Purpose</th><th>Testing</th><th>Production</th></tr></thead>
                 <tbody>
-                <tr><td>AS4 certificate</td><td>C2 ↔ C3</td><td>Signing and encryption of the AS4 message</td><td>Exchanged bilaterally with MNSW</td><td>Exchanged bilaterally with MNSW</td></tr>
+                <tr><td>AS4 certificate</td><td>C2 ↔ C3</td><td>AS4 message signing; no message-level encryption in the current Finland profile</td><td>Exchanged bilaterally with MNSW</td><td>Publicly trusted CA required; agree certificate exchange with MNSW</td></tr>
                 <tr><td>eIDAS certificate</td><td>C1</td><td>Signing the ASiC-E container; URAM authentication</td><td>Shared Finnish test certificate <code>FI1059876543</code></td><td>Your own qualified or advanced eIDAS certificate</td></tr>
                 <tr><td>TLS certificate</td><td>C2 ↔ C3</td><td>HTTPS transport</td><td>Server certificate of each endpoint</td><td>Server certificate of each endpoint</td></tr>
                 </tbody>
@@ -219,7 +225,13 @@ flowchart LR
         <div class="callout warning">
             <strong>Certificate rotation is not a parallel-key transition.</strong> Current Domibus at the RIM cannot receive messages encrypted with both old and new AS4 keys at once. Coordinate the cut-over with the RIM and affected sender Access Point operators. See the <a href="./as4-certificate-rotation-guide.html">AS4 certificate rotation guidance</a>.
         </div>
-        <p><strong>Encryption is mandatory.</strong> As specified in EMSA's guidance, RSA-based signing and encryption is used, with the security policy <code>eDeliveryAS4Policy_BST_PKIP_RIM</code> and profile <code>rsa</code>. MNSW uses Domibus 5.2.1.</p>
+        <div class="callout info">
+            <strong>Production CA requirement.</strong> Self-signed and private-CA certificates are not acceptable for production AS4 or TLS, regardless of discovery method. Use a publicly trusted CA. The <a href="https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls" target="_blank" rel="noopener noreferrer">national eIDAS Trusted List</a> is a recommended starting point for CA selection. This does not make the AS4 certificate a QTSP certificate; QTSP requirements apply to formal signing or sealing of formalities.
+        </div>
+        <div class="callout warning">
+            <strong>AS4 signing and transport encryption are separate.</strong> The current Finland RIM profile uses AS4 message signing and TLS to protect the C2–C3 transport; it does not enable AS4 message-level encryption. Use the security policy specified for your environment and do not enable message-level encryption unless MNSW confirms the required profile. This implementation guidance does not replace regulatory requirements.
+        </div>
+        <p><strong>Cryptographic strength.</strong> RIM 3.4.0 is expected to require 128-bit minimum strength: RSA keys of at least 3072 bits or elliptic-curve keys of at least 256 bits. Once this requirement applies, a 2048-bit RSA key is insufficient. Verify the effective date, transition period, and sender Access Point applicability in the current RIM architecture, and confirm algorithm support in both Access Points. MNSW currently documents Domibus 5.2.1 for C3.</p>
 
         <h3 id="eidas">5.2 eIDAS certificate</h3>
         <p>For testing, EMSA has provided Finland with a test eIDAS certificate that MNSW distributes to its test senders as a keystore (<code>FI1059876543.zip</code>). The keystore alias is <code>FI1059876543</code>; the passphrase is delivered together with the keystore.</p>
@@ -426,7 +438,6 @@ sequenceDiagram
         <h2 id="references">12. References</h2>
         <ul>
             <li><a href="https://webgate.ec.europa.eu/fpfis/wikis/spaces/EMSWE/pages/2249951047/RIM+v3.3.0+Integration+Guidance" target="_blank" rel="noopener noreferrer">EMSA – RIM v3.3.0 Integration Guidance</a> (chapter 6: AS4 UserMessage example with the Domibus WS plugin)</li>
-            <li><a href="FinlandEMSWeDomibusSenderIntegrationGuide.pdf">Finland EMSWe Domibus Sender Integration Guide (PDF)</a></li>
             <li><a href="domibus-pmode-configuration-guide.html">Domibus PMode Configuration Guide</a></li>
             <li><a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/Domibus" target="_blank" rel="noopener noreferrer">European Commission – Domibus</a></li>
             <li><a href="https://docs.oasis-open.org/ebxml-msg/ebms/v3.0/profiles/AS4-profile/v1.0/os/AS4-profile-v1.0-os.html" target="_blank" rel="noopener noreferrer">OASIS AS4 Profile of ebMS 3.0 v1.0</a></li>
