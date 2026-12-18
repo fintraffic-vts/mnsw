@@ -61,11 +61,12 @@ a {
 <h1>Customs Vessel Type Map</h1>
 
 <p>
-<strong>Default for other vessel codes:</strong> In fairway due calculations,
-the Fairway Due Service (FDS) uses Customs Ship Type <strong>4 - Cargo ship</strong>
-when a vessel code has no explicit FDS mapping. For example, UNECE code
-<code>159</code> (Passenger ship) defaults to type 4, while <code>1592</code>
-(Ferry) explicitly maps to type 1.
+<strong>For fairway dues:</strong> Use the category shown here for each vessel
+code. Codes under Passenger ship (1), High speed ship (2), Cruise ship (3) and
+Ship without propulsion machinery (4a) are handled under those categories; all
+other codes are treated as Cargo ship (4). For example, code <code>159</code>
+and code <code>1592</code> (Ferry) are treated as Passenger ship (1) for
+fairway dues.
 </p>
 
 <div class="references">
@@ -91,8 +92,8 @@ Customs Ship Type 1 - Passenger ship
 </a>
 </h2>
 
-<h3 class="group-title">59 - Passenger ship</h3>
 <ul>
+<li><span class="code">159</span> Passenger ship</li>
 <li><span class="code">1592</span> Ferry</li>
 <li><span class="code">1593</span> Other passenger ship</li>
 <li><span class="code">1594</span> Passenger ship, sailing</li>
@@ -132,20 +133,14 @@ Customs Ship Type 4 - Cargo ship
 </a>
 </h2>
 
-<h3 class="group-title">50 - General cargo vessel</h3>
+<h3 class="group-title">Codes classified as Cargo ship (4)</h3>
 <ul>
-<li><span class="code">150</span> General cargo vessel</li>
 <li><span class="code">1501</span> Grain vessel</li>
 <li><span class="code">1502</span> Timber/log carrier</li>
 <li><span class="code">1503</span> Wood chips vessel</li>
 <li><span class="code">1504</span> Steel products vessel</li>
 <li><span class="code">1505</span> Carrier, general cargo/container</li>
 <li><span class="code">1506</span> Temperature controlled cargo vessels</li>
-</ul>
-
-<h3 class="group-title">51 - Unit carrier</h3>
-<ul>
-<li><span class="code">151</span> Unit carrier</li>
 <li><span class="code">1511</span> Full container ship/cellular vessel</li>
 <li><span class="code">1512</span> RoRo vessel</li>
 <li><span class="code">1513</span> Car carrier</li>
@@ -155,20 +150,11 @@ Customs Ship Type 4 - Cargo ship
 <li><span class="code">1517</span> Irradiated fuel carrier</li>
 <li><span class="code">1518</span> Heavy cargo vessel</li>
 <li><span class="code">1519</span> RoRo/Container vessel</li>
-</ul>
-
-<h3 class="group-title">52 - Bulk carrier</h3>
-<ul>
-<li><span class="code">152</span> Bulk carrier</li>
 <li><span class="code">1521</span> Dry bulk carrier</li>
 <li><span class="code">1522</span> Ore carrier</li>
 <li><span class="code">1523</span> Cement carrier</li>
 <li><span class="code">1524</span> Gravel carrier</li>
 <li><span class="code">1525</span> Coal carrier</li>
-</ul>
-
-<h3 class="group-title">53-55 - Tankers</h3>
-<ul>
 <li><span class="code">1531</span> Crude oil tanker</li>
 <li><span class="code">1532</span> Chemical tanker, coaster</li>
 <li><span class="code">1533</span> Chemical tanker, deep sea</li>
@@ -179,10 +165,6 @@ Customs Ship Type 4 - Cargo ship
 <li><span class="code">1551</span> Asphalt/bitumen tanker</li>
 <li><span class="code">1552</span> Molasses tanker</li>
 <li><span class="code">1553</span> Vegetable oil tanker</li>
-</ul>
-
-<h3 class="group-title">Other vessel types mapped to Cargo by FDS</h3>
-<ul>
 <li><span class="code">1601</span> Tug, without tow</li>
 <li><span class="code">1602</span> Tug, with tow</li>
 <li><span class="code">1603</span> Salvage vessel</li>
@@ -220,17 +202,86 @@ Customs Ship Type 4 - Cargo ship
 <li><span class="code">189</span> Craft, other, recreational</li>
 </ul>
 
-<p>
-See full authoritative vessel classifications in
-<a href="https://fintraffic-vts.github.io/mnsw/codelists.html#un_ece_recommendation_28" target="_blank">
-UNECE Recommendation 28
-</a>.
-</p>
+<h3 class="group-title">Other codes treated as Cargo ship (4)</h3>
+<ul>
+<li><span class="code">150</span> General cargo vessel</li>
+<li><span class="code">151</span> Unit carrier</li>
+<li><span class="code">152</span> Bulk carrier</li>
+<li><span class="code">153</span> Tanker</li>
+<li><span class="code">154</span> Liquefied gas tanker</li>
+<li><span class="code">155</span> Other special tanker</li>
+<li><span class="code">157</span> Cargo and passenger vessel</li>
+<li><span class="code">160</span> Assistance vessel</li>
+<li><span class="code">170</span> Other sea-going vessel</li>
+<li><span class="code">172</span> Work ship</li>
+<li><span class="code">173</span> Push boat</li>
+<li><span class="code">174</span> Dredger</li>
+<li><span class="code">175</span> Fishing boat</li>
+<li><span class="code">176</span> Research and education ship</li>
+<li><span class="code">177</span> Navy vessel</li>
+<li><span class="code">178</span> Structure, floating</li>
+<li><span class="code">186</span> Craft, pleasure, smaller than 20 metres</li>
+<li><span class="code">187</span> Craft, other, extra definitions and specifications</li>
+<li><span class="code">80</span> Vessel, type unknown</li>
+<li><span class="code">81</span> Motor freighter</li>
+<li><span class="code">802</span> Motor tanker</li>
+<li><span class="code">8021</span> Motor tanker, liquid cargo, type N</li>
+<li><span class="code">8022</span> Motor tanker, liquid cargo, type C</li>
+<li><span class="code">8023</span> Motor tanker, dry cargo</li>
+<li><span class="code">803</span> Container vessel</li>
+<li><span class="code">804</span> Gas tanker</li>
+<li><span class="code">85</span> Motor freighter, tug</li>
+<li><span class="code">86</span> Motor tanker, tug</li>
+<li><span class="code">87</span> Motor freighter with one or more ships alongside</li>
+<li><span class="code">88</span> Motor freighter with tanker</li>
+<li><span class="code">89</span> Motor freighter pushing one or more freighters</li>
+<li><span class="code">810</span> Motor freighter pushing at least one tank-ship</li>
+<li><span class="code">811</span> Tug, freighter</li>
+<li><span class="code">812</span> Tug, tanker</li>
+<li><span class="code">813</span> Tug, freighter, coupled</li>
+<li><span class="code">814</span> Tug, freighter/tanker, coupled</li>
+<li><span class="code">8161</span> Tank barge, liquid cargo, type N</li>
+<li><span class="code">8162</span> Tank barge, liquid cargo, type C</li>
+<li><span class="code">8163</span> Tank barge, dry cargo</li>
+<li><span class="code">821–839</span> Pushtow combinations (1–9 barges)</li>
+<li><span class="code">840</span> Tug, single</li>
+<li><span class="code">841</span> Tug, one or more tows</li>
+<li><span class="code">842</span> Tug, assisting a vessel or linked combination</li>
+<li><span class="code">843</span> Pushboat, single</li>
+<li><span class="code">844</span> Passenger ship, ferry, red cross ship, cruise ship</li>
+<li><span class="code">8441</span> Ferry</li>
+<li><span class="code">8442</span> Red cross ship</li>
+<li><span class="code">8443</span> Cruise ship</li>
+<li><span class="code">8444</span> Passenger ship without accommodation</li>
+<li><span class="code">8445</span> Day-trip high speed vessel</li>
+<li><span class="code">8446</span> Day-trip hydrofoil vessel</li>
+<li><span class="code">8447</span> Sailing cruise ship</li>
+<li><span class="code">8448</span> Sailing passenger ship without accommodation</li>
+<li><span class="code">845</span> Service vessel</li>
+<li><span class="code">8451</span> Service vessel</li>
+<li><span class="code">8452</span> Police patrol vessel</li>
+<li><span class="code">8453</span> Port service vessel</li>
+<li><span class="code">8454</span> Navigation surveillance vessel</li>
+<li><span class="code">846</span> Work maintenance craft, floating derrick, cable-ship, buoy-ship, dredge</li>
+<li><span class="code">847</span> Object, towed, not otherwise specified</li>
+<li><span class="code">848</span> Fishing boat</li>
+<li><span class="code">849</span> Bunkership</li>
+<li><span class="code">850</span> Barge, tanker, chemical</li>
+<li><span class="code">851</span> Object, not otherwise specified</li>
+</ul>
 
+<h3 class="group-title">Additional codes used for fairway dues</h3>
 <p>
-FDS explicitly references codes 1700, 1722, 1770, and 1780 as Cargo, but these IDs are absent from the current UNECE Recommendation 28 code list.
+The following codes are also used for fairway due calculations and are treated
+as Cargo ship (4). They are not listed in UNECE Recommendation 28, so no UNECE
+description is available here.
 </p>
-
+<ul>
+<li><span class="code">1700</span> No UNECE description available</li>
+<li><span class="code">1722</span> No UNECE description available</li>
+<li><span class="code">1770</span> No UNECE description available</li>
+<li><span class="code">1780</span> No UNECE description available</li>
+</ul>
 </div>
 
 <div class="type-section">
@@ -240,18 +291,12 @@ Customs Ship Type 4a - Ship without propulsion machinery
 </a>
 </h2>
 
-<h3 class="group-title">Barges</h3>
 <ul>
 <li><span class="code">815</span> Freight barge</li>
 <li><span class="code">816</span> Tank barge</li>
 <li><span class="code">817</span> Freight barge with containers</li>
 <li><span class="code">818</span> Tank barge, gas</li>
 </ul>
-
-<p>
-FDS maps codes 815-818 to type 4a. Codes 8161-8163 and 821-839 are not explicitly mapped to type 4a and therefore default to Cargo.
-</p>
 </div>
 
 </body>
-</html>
