@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API-anropsgränser och återförsök — EMSWe / NEMO</title>
+    <link rel="stylesheet" href="nemo-dev.css">
+  <link rel="stylesheet" href="/mnsw/nemo-site-nav.css">
+</head>
+<body>
+<header class="nemo-site-header" data-nemo-site-nav>
+  <div class="nemo-site-header__inner">
+    <a class="nemo-site-header__brand" href="/mnsw/" aria-label="EMSWe · NEMO Developer Hub">
+      <img src="/mnsw/favicon.svg" alt="" width="32" height="32">
+      <span>EMSWe · NEMO <small>Developer Hub</small></span>
+    </a>
+    <nav class="nemo-site-header__links" aria-label="Huvudmeny">
+      <a href="/mnsw/">Startsida</a>
+      <a href="/mnsw/quickstart.html">Guider</a>
+      <a href="/mnsw/ports/user-guide/index-sv.html">Hamnens användarhandbok</a>
+      <a href="/mnsw/support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+    <nav aria-label="Språk">
+        Språk:
+        <a href="./api-rate-limits.fi.html" lang="fi" hreflang="fi">Suomi</a> |
+        <span lang="sv" aria-current="page">Svenska</span> |
+        <a href="./api-rate-limits.html" lang="en" hreflang="en">English</a>
+    </nav>
+    <p><a href="./index.html">EMSWe / NEMO Developer Hub</a></p>
+    <h1>Nationella API:ets anropsgränser och återförsök</h1>
+    <p>Den här guiden gäller funktioner med anropsbegränsning i
+        <a href="./declarant/openapi.html">det nationella Deklarant-API:et</a> och
+        <a href="./port/openapi.html">det nationella Hamn-API:et</a>.</p>
+
+    <section aria-labelledby="why-429">
+        <h2 id="why-429">Varför får jag HTTP 429?</h2>
+        <p><code>429 Too Many Requests</code> kan betyda att din integration överskred anropsgränsen under ett
+            rullande tidsfönster. API:et räknar anrop utifrån identiteten i din åtkomsttoken, inte IP-adressen
+            eller headern <code>organizationBusinessId</code>. Anrop till olika begränsade funktioner inom samma
+            API kan räknas mot samma gräns. Detsamma gäller anrop från parallella arbetare som använder samma
+            identitet.</p>
+        <p>Gränserna kan variera mellan miljöer. Varje tjänsteinstans räknar anrop separat, så betrakta inte
+            begränsningen som en garanterad kvot för hela miljön.</p>
+    </section>
+
+    <section aria-labelledby="retry">
+        <h2 id="retry">Hur ska integrationen försöka igen?</h2>
+        <ol>
+            <li>Om svaret innehåller <code>Retry-After</code>, vänta minst det angivna antalet sekunder.
+                Till exempel betyder <code>Retry-After: 10</code> att du ska vänta minst 10 sekunder innan
+                nästa försök.</li>
+            <li>Sänk takten för anrop som använder samma identitet, även anrop från parallella arbetare.
+                Även avvisade anrop räknas mot gränsen, så omedelbara återförsök kan förlänga begränsningen.</li>
+            <li>Om <code>429</code> fortsätter att förekomma, öka tiden mellan försöken och begränsa antalet
+                återförsök. Om headern <code>Retry-After</code> saknas, kontrollera svarsinnehållet innan du
+                försöker igen. Utgå inte från att väntetid löser problemet.</li>
+        </ol>
+        <p>Om du behöver hjälp kan du <a href="./support/">kontakta NEMO-supporten</a>. Ange miljö, funktion,
+            tidsstämpel inklusive tidszon, värdet för <code>Retry-After</code> och förfrågnings-ID om det finns.
+            Skicka inte åtkomsttoken eller klienthemligheter.</p>
+    </section>
+</main>
+</body>
+</html>

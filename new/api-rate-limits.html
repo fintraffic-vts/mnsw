@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>National API rate limits and retries — EMSWe / NEMO</title>
+    <link rel="stylesheet" href="nemo-dev.css">
+  <link rel="stylesheet" href="/mnsw/new/nemo-site-nav.css">
+</head>
+<body>
+<header class="nemo-site-header" data-nemo-site-nav>
+  <div class="nemo-site-header__inner">
+    <a class="nemo-site-header__brand" href="/mnsw/new/" aria-label="EMSWe · NEMO Developer Hub">
+      <img src="/mnsw/new/favicon.svg" alt="" width="32" height="32">
+      <span>EMSWe · NEMO <small>Developer Hub</small></span>
+    </a>
+    <nav class="nemo-site-header__links" aria-label="Main navigation">
+      <a href="/mnsw/new/">Home</a>
+      <a href="/mnsw/new/quickstart.html">Guides</a>
+      <a href="/mnsw/new/ports/user-guide/index-en.html">Port user guide</a>
+      <a href="/mnsw/new/support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+    <nav aria-label="Language">
+        Language:
+        <a href="./api-rate-limits.fi.html" lang="fi" hreflang="fi">Suomi</a> |
+        <a href="./api-rate-limits.sv.html" lang="sv" hreflang="sv">Svenska</a> |
+        <span lang="en" aria-current="page">English</span>
+    </nav>
+    <p><a href="./index.html">EMSWe / NEMO Developer Hub</a></p>
+    <h1>National API rate limits and retries</h1>
+    <p>This guide applies to rate-limited operations in the <a href="./declarant/openapi.html">National Declarant API</a>
+        and <a href="./port/openapi.html">National Port API</a>.</p>
+
+    <section aria-labelledby="why-429">
+        <h2 id="why-429">Why am I getting HTTP 429?</h2>
+        <p><code>429 Too Many Requests</code> can mean your integration exceeded the request limit in a rolling time
+            window. The API counts requests by the identity in your access token, not by IP address or by the
+            <code>organizationBusinessId</code> header. Requests to different rate-limited operations in the same API
+            can count toward the same limit, as can requests from workers that use the same identity.</p>
+        <p>Limits can vary by environment. Each service instance counts requests separately, so do not treat the
+            limiter as a guaranteed quota across the environment.</p>
+    </section>
+
+    <section aria-labelledby="retry">
+        <h2 id="retry">How should my integration retry?</h2>
+        <ol>
+            <li>When the response includes <code>Retry-After</code>, wait at least the indicated number of seconds.
+                For example, <code>Retry-After: 10</code> means wait at least 10 seconds before trying again.</li>
+            <li>Slow down requests that share the same identity, including requests from parallel workers. Rejected
+                requests also count toward the limit, so immediate retries can prolong throttling.</li>
+            <li>If <code>429</code> persists, increase the delay between attempts and stop after a bounded number
+                of retries. If there is no <code>Retry-After</code> header, check the response body before retrying;
+                do not assume waiting will fix the problem.</li>
+        </ol>
+        <p>If you need help, <a href="./support/">contact NEMO support</a> with the environment, operation, timestamp
+            (including time zone), <code>Retry-After</code> value, and request ID if available. Do not send access
+            tokens or client secrets.</p>
+    </section>
+</main>
+</body>
+</html>

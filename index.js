@@ -157,6 +157,12 @@ function applyTranslations(lang) {
         }
     });
 
+    document.querySelectorAll("[data-i18n-href]").forEach((el) => {
+        el.setAttribute("href", t(el.getAttribute("data-i18n-href"), lang));
+        el.setAttribute("hreflang", lang);
+        el.setAttribute("lang", lang);
+    });
+
     renderEnvironmentRows(lang);
     renderChangelog(lang);
     renderProductionReleases(lang);

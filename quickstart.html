@@ -254,7 +254,8 @@ curl -i -X PUT "$BASE/declarant-api/v1/portcalls/$VISIT_ID/formalities/$FORM_TYP
         <h3>5) Validate and troubleshoot</h3>
         <ul>
             <li>Validate JSON against the MIG 2.0.1.0 schema for the formality type.</li>
-            <li>On 4xx errors, check response body for rule violations (EMSA MIG vs. national).</li>
+            <li>For HTTP <code>429</code>, see <a href="./api-rate-limits.html">rate limits and retries</a>.</li>
+            <li>For other 4xx errors, check the response body for rule violations (EMSA MIG vs. national).</li>
             <li>Use <kbd>request‑id</kbd> (if returned in headers/body) when contacting support.</li>
         </ul>
 

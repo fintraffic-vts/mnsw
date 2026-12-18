@@ -253,6 +253,7 @@
             <summary data-i18n="apiDocs.overview">API-kuvaus</summary>
             <p id="api-description"></p>
         </details>
+        <p><a href="./api-rate-limits.html" data-api-rate-limit-link data-i18n="apiDocs.rateLimits">Kansallisen API:n pyyntörajat ja uudelleenyritykset</a></p>
         <div class="api-docs-toolbar">
             <label>
                 <span data-i18n="apiDocs.environment">Palvelinympäristö</span>
@@ -397,7 +398,8 @@ curl -i -X PUT "$BASE/declarant-api/v1/portcalls/$VISIT_ID/formalities/$FORM_TYP
             <h3>5) Validate and troubleshoot</h3>
             <ul>
                 <li>Validate JSON against the MIG 2.0.1.0 schema for the formality type.</li>
-                <li>For 4xx errors, check the response body for EMSA MIG or national-rule validation errors.</li>
+                <li>For HTTP <code>429</code>, see <a href="./api-rate-limits.html">rate limits and retries</a>.</li>
+                <li>For other 4xx errors, check the response body for EMSA MIG or national-rule validation errors.</li>
                 <li>Include the <code>request-id</code> (if returned in headers or body) when contacting support.</li>
             </ul>
             <details class="quickstart-example">

@@ -60,6 +60,14 @@ a {
 
 <h1>Customs Vessel Type Map</h1>
 
+<p>
+<strong>Default for other vessel codes:</strong> In fairway due calculations,
+the Fairway Due Service (FDS) uses Customs Ship Type <strong>4 - Cargo ship</strong>
+when a vessel code has no explicit FDS mapping. For example, UNECE code
+<code>159</code> (Passenger ship) defaults to type 4, while <code>1592</code>
+(Ferry) explicitly maps to type 1.
+</p>
+
 <div class="references">
 <h2>Reference Links</h2>
 <ul>
@@ -79,14 +87,12 @@ UNECE Recommendation 28 Vessel Type List
 <div class="type-section">
 <h2>
 <a href="https://fintraffic-vts.github.io/mnsw/codelists.html#customs_ship_type" target="_blank">
-Customs Ship Type 1 - Passenger Ship
+Customs Ship Type 1 - Passenger ship
 </a>
 </h2>
 
 <h3 class="group-title">59 - Passenger ship</h3>
 <ul>
-<li><span class="code">159</span> Passenger ship</li>
-<li><span class="code">1591</span> Cruise ship</li>
 <li><span class="code">1592</span> Ferry</li>
 <li><span class="code">1593</span> Other passenger ship</li>
 <li><span class="code">1594</span> Passenger ship, sailing</li>
@@ -96,12 +102,12 @@ Customs Ship Type 1 - Passenger Ship
 <div class="type-section">
 <h2>
 <a href="https://fintraffic-vts.github.io/mnsw/codelists.html#customs_ship_type" target="_blank">
-Customs Ship Type 2 - Fast Ship
+Customs Ship Type 2 - High speed ship
 </a>
 </h2>
 
 <ul>
-<li><span class="code">190</span> Fast, all-purpose vessel</li>
+<li><span class="code">190</span> Fast ship</li>
 <li><span class="code">191</span> Hydrofoil</li>
 <li><span class="code">192</span> Catamaran, fast</li>
 </ul>
@@ -110,7 +116,19 @@ Customs Ship Type 2 - Fast Ship
 <div class="type-section">
 <h2>
 <a href="https://fintraffic-vts.github.io/mnsw/codelists.html#customs_ship_type" target="_blank">
-Customs Ship Type 4 - Cargo / Work / Other
+Customs Ship Type 3 - Cruise ship
+</a>
+</h2>
+
+<ul>
+<li><span class="code">1591</span> Cruise ship</li>
+</ul>
+</div>
+
+<div class="type-section">
+<h2>
+<a href="https://fintraffic-vts.github.io/mnsw/codelists.html#customs_ship_type" target="_blank">
+Customs Ship Type 4 - Cargo ship
 </a>
 </h2>
 
@@ -163,6 +181,45 @@ Customs Ship Type 4 - Cargo / Work / Other
 <li><span class="code">1553</span> Vegetable oil tanker</li>
 </ul>
 
+<h3 class="group-title">Other vessel types mapped to Cargo by FDS</h3>
+<ul>
+<li><span class="code">1601</span> Tug, without tow</li>
+<li><span class="code">1602</span> Tug, with tow</li>
+<li><span class="code">1603</span> Salvage vessel</li>
+<li><span class="code">1604</span> Rescue vessel</li>
+<li><span class="code">1605</span> Oil combat vessel</li>
+<li><span class="code">1606</span> Oil rig</li>
+<li><span class="code">1607</span> Hospital vessel</li>
+<li><span class="code">1711</span> Pilot boat</li>
+<li><span class="code">1712</span> Patrol/measure ship</li>
+<li><span class="code">1721</span> Supply vessel</li>
+<li><span class="code">1723</span> Offshore support vessel</li>
+<li><span class="code">1724</span> Pontoon</li>
+<li><span class="code">1725</span> Stone dumping vessel</li>
+<li><span class="code">1726</span> Cable layer</li>
+<li><span class="code">1727</span> Buoyage vessel</li>
+<li><span class="code">1728</span> Icebreaker</li>
+<li><span class="code">1729</span> Pipelaying vessel</li>
+<li><span class="code">1751</span> Trawler</li>
+<li><span class="code">1752</span> Cutter</li>
+<li><span class="code">1753</span> Factory ship</li>
+<li><span class="code">1761</span> Fishery research vessel</li>
+<li><span class="code">1762</span> Climate registration vessel</li>
+<li><span class="code">1763</span> Ship for environmental measurement</li>
+<li><span class="code">1764</span> Scientific vessel</li>
+<li><span class="code">1765</span> Sailing school ship</li>
+<li><span class="code">1766</span> Training vessel</li>
+<li><span class="code">1781</span> Crane, floating</li>
+<li><span class="code">1782</span> Dock, floating</li>
+<li><span class="code">180</span> Pleasure boat</li>
+<li><span class="code">181</span> Speedboat</li>
+<li><span class="code">182</span> Sailing boat with auxiliary motor</li>
+<li><span class="code">183</span> Sailing yacht</li>
+<li><span class="code">184</span> Boat for sport fishing</li>
+<li><span class="code">185</span> Craft, pleasure, longer than 20 metres</li>
+<li><span class="code">189</span> Craft, other, recreational</li>
+</ul>
+
 <p>
 See full authoritative vessel classifications in
 <a href="https://fintraffic-vts.github.io/mnsw/codelists.html#un_ece_recommendation_28" target="_blank">
@@ -170,6 +227,30 @@ UNECE Recommendation 28
 </a>.
 </p>
 
+<p>
+FDS explicitly references codes 1700, 1722, 1770, and 1780 as Cargo, but these IDs are absent from the current UNECE Recommendation 28 code list.
+</p>
+
+</div>
+
+<div class="type-section">
+<h2>
+<a href="https://fintraffic-vts.github.io/mnsw/codelists.html#customs_ship_type" target="_blank">
+Customs Ship Type 4a - Ship without propulsion machinery
+</a>
+</h2>
+
+<h3 class="group-title">Barges</h3>
+<ul>
+<li><span class="code">815</span> Freight barge</li>
+<li><span class="code">816</span> Tank barge</li>
+<li><span class="code">817</span> Freight barge with containers</li>
+<li><span class="code">818</span> Tank barge, gas</li>
+</ul>
+
+<p>
+FDS maps codes 815-818 to type 4a. Codes 8161-8163 and 821-839 are not explicitly mapped to type 4a and therefore default to Cargo.
+</p>
 </div>
 
 </body>

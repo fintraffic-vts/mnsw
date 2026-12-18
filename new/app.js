@@ -153,6 +153,16 @@ function applyTranslations() {
     document.querySelectorAll("[data-port-guide-link]").forEach((link) => {
         link.href = `./ports/user-guide/${portGuideIndex}`;
     });
+    const rateLimitGuide = {
+        fi: "api-rate-limits.fi.html",
+        sv: "api-rate-limits.sv.html",
+        en: "api-rate-limits.html",
+    }[language];
+    document.querySelectorAll("[data-api-rate-limit-link]").forEach((link) => {
+        link.href = `./${rateLimitGuide}`;
+        link.hreflang = language;
+        link.lang = language;
+    });
     renderHotTopics();
     renderProductionReleases();
 
